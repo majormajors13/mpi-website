@@ -16,8 +16,36 @@ for (const width of [320, 390, 1440]) {
         "Website inquiry drafting is in local testing. Public after-hours intake and voicemail are not live.",
       ),
     ).toBeVisible();
+    const trial = page.getByRole("region", {
+      name: "7 days free. No card required. Up to 100 leads.",
+    });
+    await expect(trial).toBeVisible();
+    await expect(trial.getByText("PLANNED TRIAL")).toBeVisible();
+    await expect(
+      trial.getByText(/including imported leads, count toward the 100 total/),
+    ).toBeVisible();
+    await expect(
+      trial.getByText(
+        /keep working on existing leads through the end of the trial/,
+      ),
+    ).toBeVisible();
+    await expect(
+      trial.getByText(
+        /After it ends, you can still view and export your leads/,
+      ),
+    ).toBeVisible();
+    await expect(
+      trial.getByText(/Windows trial is not available to download yet/),
+    ).toBeVisible();
+    await expect(trial.locator("a, button, form")).toHaveCount(0);
+    if (width === 390) {
+      await trial.screenshot({
+        path: "private-previews/Lead Desk - planned trial - phone.png",
+      });
+    }
     for (const name of [
-      "A whole-home HVAC replacement.",
+      "A clear request becomes a draft.",
+      "A vague request gets a callback.",
       "Keep the job together.",
       "One Windows PC. Your records stay with you.",
     ])
@@ -42,17 +70,30 @@ for (const width of [320, 390, 1440]) {
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
-    {
-      await expect(
-        page.getByText(
-          "Actual Luna Lead Desk preview. This whole-home duct and air handler replacement uses sample rates, not a customer quote.",
-        ),
-      ).toBeVisible();
+    const outcomes = page.locator(".outcome");
+    await expect(outcomes).toHaveCount(2);
+    await expect(
+      outcomes.nth(0).getByText("$2,720 sample estimate", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      outcomes.nth(0).getByText(/nothing is sent automatically/),
+    ).toBeVisible();
+    await expect(
+      outcomes.nth(1).getByText(/No estimate is generated/),
+    ).toBeVisible();
+    await expect(
+      outcomes.nth(1).getByText(/voicemail was simulated; no call was placed/),
+    ).toBeVisible();
+    await expect(
+      page.getByText(/Public web intake and phone integrations are not live/),
+    ).toBeVisible();
+    await expect(
+      page.getByText(/whole-home HVAC replacement|18-line draft/),
+    ).toHaveCount(0);
+    for (const photo of await page.locator(".outcome img").all()) {
       await expect
         .poll(async () =>
-          page
-            .locator(".product-image img")
-            .evaluate((image: HTMLImageElement) => image.naturalWidth),
+          photo.evaluate((node: HTMLImageElement) => node.naturalWidth),
         )
         .toBeGreaterThan(0);
     }
@@ -66,7 +107,7 @@ for (const width of [320, 390, 1440]) {
     }
     if (width !== 320)
       await page.screenshot({
-        path: `private-previews/Lead Desk HVAC - ${width === 390 ? "phone" : "desktop"}.png`,
+        path: `private-previews/Lead Desk Natural Intake and Trial - ${width === 390 ? "phone" : "desktop"}.png`,
         fullPage: true,
       });
     await page.goto("/lead-desk/demo/");

@@ -2,11 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
 import lunaLogo from "../assets/logos/luna-logo.png";
-const screenshots = import.meta.glob<{ default: ImageMetadata }>(
-  "../assets/lead-desk-hvac-review.png",
-  { eager: true },
-);
-const quoteReview = Object.values(screenshots)[0]?.default;
+import quoteReview from "../assets/lead-desk-intake-review.png";
+import callbackReview from "../assets/lead-desk-intake-callback.png";
 ---
 
 <BaseLayout
@@ -41,33 +38,58 @@ const quoteReview = Object.values(screenshots)[0]?.default;
       aria-labelledby="workflow-heading"
     >
       <div>
-        <p class="kicker">IN DEVELOPMENT</p>
-        <h2 id="workflow-heading">A whole-home HVAC replacement.</h2>
+        <p class="kicker">PRIVATE APP DEMONSTRATION</p>
+        <h2 id="workflow-heading">
+          A draft when the details are there. A callback when they aren&#8217;t.
+        </h2>
         <p>
-          When a local web inquiry includes defined quantities and labor hours,
-          Lead Desk can match them to your saved rates. This 18-line draft
-          covers equipment, ductwork, materials, removal, installation, and
-          commissioning. You confirm the scope and review the estimate before
-          sharing it.
+          Two actual Lead Desk screens with fictional requests and sample rates.
+          The website form ran locally, and the voicemail was simulated. Public
+          web intake and phone integrations are not live.
         </p>
       </div>
-      {
-        quoteReview && (
+      <div class="outcome-grid">
+        <article class="outcome">
+          <p class="kicker">01 / WEBSITE REQUEST</p>
+          <h3>A clear request becomes a draft.</h3>
+          <p>
+            A customer describes a mini-split replacement in their own words.
+            Lead Desk matches the scope to saved prices and prepares a <strong
+              >$2,720 sample estimate</strong
+            > for review. An owner can edit or approve it; nothing is sent automatically.
+          </p>
           <figure class="product-image">
             <Image
               src={quoteReview}
-              alt="Actual Lead Desk draft review for a whole-home duct and air handler replacement, with separate equipment, materials, and labor line items."
-              widths={[480, 768]}
-              sizes="(max-width: 800px) calc(100vw - 32px), 760px"
+              alt="Lead Desk administrator review displays an unsent $2,720 estimate with sample costs for mini-split equipment, installation materials, removal, and labor."
               format="webp"
             />
             <figcaption>
-              Actual Luna Lead Desk preview. This whole-home duct and air
-              handler replacement uses sample rates, not a customer quote.
+              Actual app screen. Sample rates, not a customer quote.
             </figcaption>
           </figure>
-        )
-      }
+        </article>
+        <article class="outcome">
+          <p class="kicker">02 / SIMULATED VOICEMAIL</p>
+          <h3>A vague request gets a callback.</h3>
+          <p>
+            A caller asks for help without enough detail to price the job. Lead
+            Desk flags a callback to confirm the issue and arrange a visit. No
+            estimate is generated.
+          </p>
+          <figure class="product-image">
+            <Image
+              src={callbackReview}
+              alt="Lead Desk callback queue flags a fictional lead and says to call the customer to confirm the issue and arrange a visit."
+              format="webp"
+            />
+            <figcaption>
+              Actual app screen. The voicemail was simulated; no call was
+              placed.
+            </figcaption>
+          </figure>
+        </article>
+      </div>
     </section>
 
     <section class="container section" aria-labelledby="features-heading">
@@ -98,6 +120,20 @@ const quoteReview = Object.values(screenshots)[0]?.default;
       </div>
     </section>
 
+    <section class="container section fit" aria-labelledby="trial-heading">
+      <p class="kicker">PLANNED TRIAL</p>
+      <h2 id="trial-heading">
+        7 days free. No card required. Up to 100 leads.
+      </h2>
+      <p>
+        New leads, including imported leads, count toward the 100 total. If you
+        reach the cap, you can keep working on existing leads through the end of
+        the trial. After it ends, you can still view and export your leads.
+      </p>
+      <p class="fine">
+        Private preview. The Windows trial is not available to download yet.
+      </p>
+    </section>
     <section class="container section fit" aria-labelledby="fit-heading">
       <h2 id="fit-heading">One Windows PC. Your records stay with you.</h2>
       <p>
@@ -206,6 +242,26 @@ const quoteReview = Object.values(screenshots)[0]?.default;
   .workflow h2 + p {
     margin-top: var(--space-3);
   }
+  .outcome-grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .outcome {
+    min-width: 0;
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    background: var(--color-surface);
+  }
+  .outcome p {
+    margin-bottom: var(--space-4);
+  }
+  .outcome strong {
+    color: var(--color-text-primary);
+  }
+  .outcome .kicker {
+    color: var(--color-accent-highlight);
+  }
   .product-image {
     max-width: 48rem;
     margin: 0;
@@ -246,6 +302,9 @@ const quoteReview = Object.values(screenshots)[0]?.default;
     color: var(--color-text-muted);
   }
   @media (min-width: 800px) {
+    .outcome-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     .feature-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
