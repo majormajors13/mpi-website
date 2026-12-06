@@ -16,6 +16,33 @@ for (const width of [320, 390, 1440]) {
         "Website inquiry drafting is in local testing. Public after-hours intake and voicemail are not live.",
       ),
     ).toBeVisible();
+    const setup = page.getByRole("region", {
+      name: "Get your intake details ready.",
+    });
+    await expect(setup).toBeVisible();
+    await expect(setup.getByText("Not now", { exact: true })).toBeVisible();
+    await expect(
+      setup.getByText(
+        "Business settings → Website inquiries → Set up website & voicemail",
+      ),
+    ).toBeVisible();
+    await expect(
+      setup.getByRole("heading", { name: "Keep your existing inquiry form." }),
+    ).toBeVisible();
+    await expect(
+      setup.getByRole("heading", { name: "Keep your business number." }),
+    ).toBeVisible();
+    await expect(
+      setup.getByText(/refreshing the same tab can restore unsaved details/),
+    ).toBeVisible();
+    await expect(
+      setup.getByText(/Saving details does not connect either channel/),
+    ).toBeVisible();
+    await expect(setup.locator("a, button, form")).toHaveCount(0);
+    if (width !== 320)
+      await setup.screenshot({
+        path: `private-previews/Lead Desk Setup Guide - ${width === 390 ? "phone" : "desktop"}.png`,
+      });
     const trial = page.getByRole("region", {
       name: "7 days free. No card required. Up to 100 leads.",
     });
