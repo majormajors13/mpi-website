@@ -53,9 +53,9 @@ export default{async fetch(request,env){
      || Object.keys(fixture).some(k=>fields.get(k)!==fixture[k]))return page(400,'Only the fictional test sample is accepted.');
   let accepted;
   try{
-    accepted=await fetch(RELAY,{method:'POST',redirect:'error',signal:AbortSignal.timeout(7000),
+    accepted=await env.PILOT_QUEUE.fetch(new Request(RELAY,{method:'POST',redirect:'error',
       headers:{'Content-Type':'application/json',Authorization:'Bearer '+auth[1]},
-      body:JSON.stringify({event_id:receipt,fixture:'website-repair'})});
+      body:JSON.stringify({event_id:receipt,fixture:'website-repair'})}));
   }catch{return page(502,'Test queue unavailable');}
   if(![200,201].includes(accepted.status))return page(502,'Test queue rejected the sample');
   const proof=await accepted.json();

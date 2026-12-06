@@ -3,6 +3,7 @@
   "name": "mpi-website",
   "compatibility_date": "2026-08-28",
   "main": "./private-intake-qa.mjs",
+  "services": [{"binding": "PILOT_QUEUE", "service": "mpi-lead-desk-offline-pilot"}],
   "assets": {
     "binding": "ASSETS",
     "run_worker_first": ["/__lead-desk-qa/"],
