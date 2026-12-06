@@ -1,6 +1,5 @@
 const PATH='/__lead-desk-qa/';
 const ORIGIN='https://majorproblemindustries.com';
-const RELAY='https://mpi-lead-desk-offline-pilot.majorproblem-nolaflight.workers.dev/v1/intake';
 const DEADLINE=1796597777758;
 const PUB_DIGEST='0fee50410e62d78d94edf128b5a93ddd50b23b7f5f2760bc9e624577e313933f';
 const encoder=new TextEncoder();
@@ -51,15 +50,17 @@ export default{async fetch(request,env){
   const receipt=fields?.get('event')||'';
   if(!fields || [...fields].length!==4 || !/^pilot-[a-f0-9]{32}$/.test(receipt)
      || Object.keys(fixture).some(k=>fields.get(k)!==fixture[k]))return page(400,'Only the fictional test sample is accepted.');
-  let accepted;
-  try{
-    accepted=await env.PILOT_QUEUE.fetch(new Request(RELAY,{method:'POST',redirect:'error',
-      headers:{'Content-Type':'application/json',Authorization:'Bearer '+auth[1]},
-      body:JSON.stringify({event_id:receipt,fixture:'website-repair'})}));
-  }catch{return page(502,'Test queue unavailable');}
-  if(![200,201].includes(accepted.status))return page(502,'Test queue rejected the sample');
-  const proof=await accepted.json();
-  if(proof.event_id!==receipt||proof.accepted!==true)return page(502,'Invalid test receipt');
-  return page(accepted.status,`<!doctype html><html lang="en"><title>MPI private test result</title><h1>${accepted.status===201?'Test inquiry queued':'Duplicate suppressed'}</h1>`);
+  let status;
+  try {
+    const now=Math.floor(Date.now()/1000);
+    const inserted=await env.PILOT_DB.prepare("INSERT INTO pilot_event(event_id,fixture,accepted_at,ready_at,expires_at) VALUES(?,'website-repair',?,?,?) ON CONFLICT(event_id) DO NOTHING")
+      .bind(receipt,now,now,now+3600).run();
+    if(inserted.meta.changes===1)status=201;
+    else {
+      const old=await env.PILOT_DB.prepare("SELECT fixture,expires_at FROM pilot_event WHERE event_id=?").bind(receipt).first();
+      if(old?.fixture!=='website-repair'||old.expires_at<=now)return page(409,'Expired or conflicting receipt');
+      status=200;
+    }
+  } catch {return page(502,'Test queue unavailable');}
+  return page(status,`<!doctype html><html lang="en"><title>MPI private test result</title><h1>${status===201?'Test inquiry queued':'Duplicate suppressed'}</h1>`);
 }};
-
