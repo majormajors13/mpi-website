@@ -2,11 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "mpi-website",
   "compatibility_date": "2026-08-28",
-  "main": "./private-intake-qa.mjs",
-  "d1_databases": [{"binding": "PILOT_DB", "database_name": "mpi-lead-desk-offline-pilot", "database_id": "e9ff06fb-e922-41c2-b770-acff5ba4387b"}],
   "assets": {
-    "binding": "ASSETS",
-    "run_worker_first": ["/__lead-desk-qa/"],
     "directory": "./dist",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
