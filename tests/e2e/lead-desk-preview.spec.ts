@@ -51,8 +51,8 @@ for (const width of [320, 390, 1440]) {
     await expect(roadmap.getByText(/^THEN/)).toHaveCount(3);
     await expect(roadmap.getByText(/^LATER/)).toHaveCount(2);
     for (const name of [
-      "Answer before voicemail.",
-      "Get a person on the line.",
+      "Answer the call. Handle the request.",
+      "Bring in a person when it matters.",
       "Answer questions on your site.",
       "Book while the customer is still there.",
       "Pick up the same conversation by text.",
@@ -63,6 +63,10 @@ for (const width of [320, 390, 1440]) {
         roadmap.getByRole("heading", { name, exact: true }),
       ).toBeVisible();
     }
+    await expect(
+      roadmap.getByText(/approved answers about hours/),
+    ).toBeVisible();
+    await expect(roadmap.getByText(/priority callback/)).toBeVisible();
     await expect(roadmap.getByText(/Future work only/)).toBeVisible();
     await expect(roadmap.getByText(/does not answer live calls/)).toBeVisible();
     await expect(roadmap.locator("a, button, form")).toHaveCount(0);
