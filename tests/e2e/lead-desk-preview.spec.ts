@@ -13,7 +13,7 @@ for (const width of [320, 390, 1440]) {
     ).toBeVisible();
     await expect(
       page.getByText(
-        "Website inquiry drafting is in local testing. Public after-hours intake and voicemail are not live.",
+        "Website inquiry drafting has been tested privately. Public after-hours intake and voicemail are not live.",
       ),
     ).toBeVisible();
     const setup = page.getByRole("region", {
@@ -42,6 +42,33 @@ for (const width of [320, 390, 1440]) {
     if (width !== 320)
       await setup.screenshot({
         path: `private-previews/Lead Desk Setup Guide - ${width === 390 ? "phone" : "desktop"}.png`,
+      });
+    const roadmap = page.getByRole("region", {
+      name: "The next shift: answer the call.",
+    });
+    await expect(roadmap).toBeVisible();
+    await expect(roadmap.getByText(/^NEXT/)).toHaveCount(2);
+    await expect(roadmap.getByText(/^THEN/)).toHaveCount(3);
+    await expect(roadmap.getByText(/^LATER/)).toHaveCount(2);
+    for (const name of [
+      "Answer before voicemail.",
+      "Get a person on the line.",
+      "Answer questions on your site.",
+      "Book while the customer is still there.",
+      "Pick up the same conversation by text.",
+      "Catch missed and dropped calls.",
+      "Follow up on quotes that go quiet.",
+    ]) {
+      await expect(
+        roadmap.getByRole("heading", { name, exact: true }),
+      ).toBeVisible();
+    }
+    await expect(roadmap.getByText(/Future work only/)).toBeVisible();
+    await expect(roadmap.getByText(/does not answer live calls/)).toBeVisible();
+    await expect(roadmap.locator("a, button, form")).toHaveCount(0);
+    if (width !== 320)
+      await roadmap.screenshot({
+        path: `private-previews/Lead Desk Voice Roadmap - ${width === 390 ? "phone" : "desktop"}.png`,
       });
     const trial = page.getByRole("region", {
       name: "7 days free. No card required. Up to 100 leads.",
@@ -74,6 +101,7 @@ for (const width of [320, 390, 1440]) {
       "A clear request becomes a draft.",
       "A vague request gets a callback.",
       "Keep the job together.",
+      "Know what needs your attention.",
       "One Windows PC. Your records stay with you.",
     ])
       await expect(
