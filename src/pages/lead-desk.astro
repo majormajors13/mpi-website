@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import lunaLogo from "../assets/logos/luna-logo.png";
 import quoteReview from "../assets/lead-desk-intake-review.png";
 import callbackReview from "../assets/lead-desk-intake-callback.png";
+import bidPreview from "../assets/lead-desk-bid-preview.png";
 ---
 
 <BaseLayout
@@ -94,6 +95,49 @@ import callbackReview from "../assets/lead-desk-intake-callback.png";
       </div>
     </section>
 
+    <section
+      class="container section workflow"
+      aria-labelledby="dev-update-heading"
+    >
+      <div>
+        <p class="kicker">
+          DEVELOPMENT UPDATE / <time datetime="2026-12-11"
+            >DECEMBER 11, 2026</time>
+        </p>
+        <h2 id="dev-update-heading">
+          From an inquiry to a quote you can review.
+        </h2>
+        <p>
+          In a private Windows test, a fictional inquiry became an itemized
+          estimate using the business&#8217;s saved material and labor rates.
+          The owner approved the draft, and the approval survived an app
+          restart. Lead Desk can prepare an email draft with the customer,
+          subject, and estimate filled in. Your team still decides whether to
+          send it.
+        </p>
+        <h3>Keep the bids that are still worth reviewing.</h3>
+        <p>
+          Import a saved SAM.gov opportunities export, preview matches by state
+          and industry code, then choose what to save. Bids in the active queue
+          are sorted by response deadline, and past-deadline bids move to a
+          separate view. Check the official listing for changes. Lead Desk does
+          not fetch live bids or contact anyone.
+        </p>
+      </div>
+      <figure class="product-image">
+        <Image
+          src={bidPreview}
+          alt="Lead Desk review queue showing a fictional public bid, the matching service, and its response deadline."
+          widths={[480, 768, 952]}
+          sizes="(max-width: 800px) calc(100vw - 32px), 760px"
+          format="webp"
+        />
+        <figcaption>
+          Actual Lead Desk screen with fictional bid data. This is a development
+          preview, not a release announcement.
+        </figcaption>
+      </figure>
+    </section>
     <section class="container section" aria-labelledby="features-heading">
       <p class="kicker">THE DESK</p>
       <h2 id="features-heading">Keep the job together.</h2>
