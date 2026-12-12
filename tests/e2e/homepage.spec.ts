@@ -112,9 +112,12 @@ test("workshop board exposes real projects without dead bench states", async ({
 }) => {
   await page.goto("/");
   const board = page.locator("#workshop");
-  await expect(board.getByRole("link")).toHaveCount(3);
+  await expect(board.getByRole("link")).toHaveCount(4);
+  await expect(
+    board.getByRole("link", { name: /Luna Lead Desk/ }),
+  ).toHaveAttribute("href", "/lead-desk");
   await expect(board.getByText("Bench available")).toHaveCount(0);
-  const luna = board.getByRole("link", { name: /LUNA/ });
+  const luna = board.getByRole("link", { name: /^LUNA Persistent/ });
   await luna.focus();
   await expect(luna).toBeFocused();
   await expect(luna).toHaveAttribute("href", "/luna");
@@ -144,35 +147,51 @@ test("footer diagnostic reveals one accessible easter egg", async ({
   await expect(control).toBeDisabled();
 });
 
-test("navigation links resolve to real targets in document order", async ({
+test("top navigation opens dedicated pages and stays on one row on mobile", async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("/");
-
-  const targets = ["top", "luna", "workshop", "about"];
-  const hrefs = await page
-    .locator("nav a")
-    .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
-
-  expect(hrefs).toEqual(targets.map((target) => `#${target}`));
-  for (const target of targets) {
-    await expect(page.locator(`#${target}`)).toHaveCount(1);
-  }
+  const nav = page.getByRole("navigation", { name: "Primary navigation" });
+  const links = nav.getByRole("link");
+  await expect(links).toHaveText(["Home", "Work", "LUNA"]);
+  expect(
+    await links.evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute("href")),
+    ),
+  ).toEqual(["/", "/work-with-mpi", "/luna"]);
+  expect(
+    new Set(
+      await links.evaluateAll((nodes) =>
+        nodes.map((node) => node.getBoundingClientRect().top),
+      ),
+    ).size,
+  ).toBe(1);
+  await nav.getByRole("link", { name: "Work", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Work with MPI", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Work", exact: true }),
+  ).toHaveAttribute("aria-current", "page");
+  await page
+    .getByRole("navigation")
+    .getByRole("link", { name: "LUNA", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "LUNA", exact: true, level: 1 }),
+  ).toBeVisible();
 });
 
-test("sticky navigation leaves section targets visible", async ({ page }) => {
+test("sticky header leaves the inquiry target visible", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/");
-
-  for (const target of ["luna", "workshop", "about"]) {
-    await page.locator(`nav a[href="#${target}"]`).click();
-    const headerBox = await page.locator(".site-header").boundingBox();
-    const targetBox = await page.locator(`#${target}`).boundingBox();
-
-    expect(headerBox).not.toBeNull();
-    expect(targetBox).not.toBeNull();
-    expect(targetBox!.y).toBeGreaterThanOrEqual(headerBox!.height);
-  }
+  await page.goto("/work-with-mpi");
+  await page.getByRole("link", { name: "Tell me what you need" }).click();
+  const header = await page.locator(".site-header").boundingBox();
+  const target = await page.locator("#inquire").boundingBox();
+  expect(header).not.toBeNull();
+  expect(target).not.toBeNull();
+  expect(target!.y).toBeGreaterThanOrEqual(header!.height);
 });
 
 test("skip link moves focus to the main landmark", async ({ page }) => {
@@ -188,10 +207,9 @@ test("keyboard focus follows the visual navigation order", async ({ page }) => {
   const expectedFocusOrder = [
     ".skip-link",
     ".site-brand",
-    'nav a[href="#top"]',
-    'nav a[href="#luna"]',
-    'nav a[href="#workshop"]',
-    'nav a[href="#about"]',
+    'nav a[href="/"]',
+    'nav a[href="/work-with-mpi"]',
+    'nav a[href="/luna"]',
   ];
 
   for (const selector of expectedFocusOrder) {
@@ -312,7 +330,7 @@ test("publishes production metadata and crawler assets", async ({
   );
   await expect(page.locator('meta[property="og:description"]')).toHaveAttribute(
     "content",
-    /independent workshop/,
+    /independent software studio/,
   );
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     "content",
@@ -346,4 +364,30 @@ test("builds an accessible 404 page with a working home link", async ({
   await expect(homeLink).toHaveAttribute("href", "/");
   await homeLink.click();
   await expect(page).toHaveURL("/");
+});
+
+test("website and software work has a direct entry without replacing project sections", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator(".hero__summary")).toContainText(
+    "websites and custom tools for clients",
+  );
+  const work = page.locator("#client-work");
+  await expect(
+    work.getByRole("heading", { name: "For service businesses" }),
+  ).toBeVisible();
+  await expect(
+    work.getByRole("link", { name: "Explore services" }),
+  ).toHaveAttribute("href", "/work-with-mpi");
+  await expect(
+    work.getByRole("link", { name: "Start an inquiry" }),
+  ).toHaveAttribute("href", "/work-with-mpi#inquire");
+  const sectionIds = await page
+    .locator("main section[id]")
+    .evaluateAll((sections) => sections.map((section) => section.id));
+  expect(sectionIds[0]).toBe("client-work");
+  for (const selector of ["#luna", "#lead-desk", "#workshop", "#about"]) {
+    await expect(page.locator(selector)).toHaveCount(1);
+  }
 });

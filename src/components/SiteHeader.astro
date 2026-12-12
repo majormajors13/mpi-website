@@ -1,6 +1,13 @@
 ---
 import { Image } from "astro:assets";
 import mpiLogo from "../assets/logos/mpi-logo.jpg";
+
+const navLinks = [
+  { label: "Home", href: "/" },
+  { label: "Work", href: "/work-with-mpi" },
+  { label: "LUNA", href: "/luna" },
+];
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
 <header class="site-header">
@@ -19,10 +26,17 @@ import mpiLogo from "../assets/logos/mpi-logo.jpg";
     </a>
 
     <nav class="site-nav" aria-label="Primary navigation">
-      <a class="nav-link" href="#top">Home</a>
-      <a class="nav-link" href="#luna">LUNA</a>
-      <a class="nav-link" href="#workshop">Workshop</a>
-      <a class="nav-link" href="#about">About</a>
+      {
+        navLinks.map(({ label, href }) => (
+          <a
+            class="nav-link"
+            href={href}
+            aria-current={currentPath === href ? "page" : undefined}
+          >
+            {label}
+          </a>
+        ))
+      }
     </nav>
   </div>
 </header>

@@ -1,0 +1,268 @@
+---
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import StatusLabel from "../components/StatusLabel.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const email = "nathanyel.majors@majorproblemindustries.com";
+---
+
+<BaseLayout
+  title="Work with MPI"
+  description="Websites, custom tools, and workflow improvements from Major Problem Industries in North Texas."
+>
+  <div id="top">
+    <SiteHeader />
+    <main id="main-content" tabindex="-1">
+      <section class="container intro" aria-labelledby="work-title">
+        <StatusLabel label="Client work // Major Problem Industries" />
+        <h1 id="work-title">Work with MPI</h1>
+        <p>
+          Websites, custom tools, and fixes for work that takes more steps than
+          it should. I’m Nathanyel Majors, an independent software builder in
+          North Texas. You’ll work directly with me.
+        </p>
+        <a class="button" href="#inquire">Tell me what you need</a>
+      </section>
+
+      <section class="container services" aria-labelledby="services-title">
+        <h2 id="services-title">What I can build or fix</h2>
+        <dl>
+          <div>
+            <dt>Websites</dt><dd>
+              Build a new site or improve the one you have. Make it easier to
+              find your hours, see what you offer, book an appointment, or
+              request a quote from a phone.
+            </dd>
+          </div>
+          <div>
+            <dt>Custom software</dt><dd>
+              Replace a spreadsheet that’s doing too much, give a team one place
+              to track requests, or build a focused tool around a job your
+              current software doesn’t handle well.
+            </dd>
+          </div>
+          <div>
+            <dt>Workflows and integrations</dt><dd>
+              Reduce double entry or missed follow-ups. We’ll see what your
+              current tools support before deciding whether to connect them or
+              build something new.
+            </dd>
+          </div>
+        </dl>
+        <aside class="service-focus" aria-labelledby="service-focus-title">
+          <h3 id="service-focus-title">For service businesses</h3>
+          <p>
+            My background is in electrical work and commercial pest control. We
+            can start with one part of the job: getting enough information to
+            quote it, keeping callbacks from getting lost, or making it easier
+            for customers to schedule.
+          </p>
+        </aside>
+      </section>
+
+      <section
+        id="inquire"
+        class="container inquiry"
+        aria-labelledby="inquiry-title"
+      >
+        <div>
+          <StatusLabel label="Project inquiries" />
+          <h2 id="inquiry-title">What are you trying to get done?</h2>
+          <p>
+            Tell me what’s getting in the way and what you use today. You don’t
+            need a spec or a budget to start the conversation.
+          </p>
+          <p>
+            Prefer to write directly? <a href={`mailto:${email}`}>{email}</a>
+          </p>
+        </div>
+        <form data-project-inquiry data-recipient={email} hidden>
+          <label for="inquiry-name">Your name <span>(required)</span></label>
+          <input
+            id="inquiry-name"
+            name="name"
+            autocomplete="name"
+            required
+            maxlength="100"
+          />
+          <label for="inquiry-topic">What kind of project?</label>
+          <select id="inquiry-topic" name="topic">
+            <option>Not sure yet</option>
+            <option>Website</option>
+            <option>Custom software</option>
+            <option>Workflow or integration</option>
+            <option>Something else</option>
+          </select>
+          <label for="inquiry-url"
+            >Website or business link <span>(optional)</span></label
+          >
+          <input
+            id="inquiry-url"
+            name="url"
+            type="url"
+            autocomplete="url"
+            placeholder="https://example.com"
+            maxlength="200"
+          />
+          <label for="inquiry-details"
+            >What would you like to change? <span>(required)</span></label
+          >
+          <textarea
+            id="inquiry-details"
+            name="details"
+            rows="5"
+            required
+            maxlength="1000"></textarea>
+          <p class="form-note" id="inquiry-note">
+            This opens a draft in your email app. Nothing is saved or sent by
+            this site.
+          </p>
+          <button class="button" type="submit" aria-describedby="inquiry-note"
+            >Open email draft</button
+          >
+        </form>
+      </section>
+    </main>
+    <SiteFooter />
+  </div>
+</BaseLayout>
+<script>
+  const form = document.querySelector<HTMLFormElement>(
+    "[data-project-inquiry]",
+  );
+  if (form?.dataset.recipient) {
+    const recipient = form.dataset.recipient;
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const fields = new FormData(form);
+      const value = (name: string) => String(fields.get(name) ?? "").trim();
+      const subject = "MPI project inquiry";
+      const body = [
+        `Name: ${value("name")}`,
+        `Project: ${value("topic")}`,
+        ...(value("url") ? [`Website: ${value("url")}`] : []),
+        "",
+        value("details"),
+      ].join("\r\n");
+      window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+    form.hidden = false;
+  }
+</script>
+<style>
+  .intro,
+  .services,
+  .inquiry {
+    padding-block: clamp(var(--space-7), 7vw, 6rem);
+  }
+  h1 {
+    font-size: clamp(3rem, 9vw, 6rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    margin-block: var(--space-4);
+  }
+  h2 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+    margin-block: var(--space-4);
+  }
+  h3,
+  dt {
+    font-size: 1.2rem;
+    color: var(--color-text-primary);
+    font-weight: 700;
+  }
+  p,
+  dd {
+    max-width: var(--content-width-reading);
+    color: var(--color-text-muted);
+  }
+  .intro p {
+    font-size: 1.125rem;
+  }
+  .services,
+  .inquiry {
+    border-block-start: 1px solid var(--color-border);
+  }
+  dl > div {
+    display: grid;
+    gap: var(--space-2) var(--space-6);
+    border-block-start: 1px solid var(--color-border);
+    padding-block: var(--space-4);
+  }
+  .service-focus {
+    padding: var(--space-5);
+    margin-block-start: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    background: var(--color-surface);
+  }
+  .service-focus p,
+  .inquiry p {
+    margin-block-start: var(--space-3);
+  }
+  .inquiry {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .inquiry a {
+    overflow-wrap: anywhere;
+  }
+  form:not([hidden]) {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+  label {
+    font-weight: 650;
+  }
+  label span,
+  .form-note {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    padding: var(--space-3);
+    margin-block-end: var(--space-3);
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    font: inherit;
+  }
+  .button {
+    display: inline-flex;
+    width: fit-content;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3) var(--space-5);
+    margin-block-start: var(--space-4);
+    border: 1px solid var(--color-accent-highlight);
+    border-radius: 999px;
+    color: var(--color-text-primary);
+    background: var(--color-surface);
+    text-decoration: none;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .button:hover {
+    background: rgb(172 124 255 / 10%);
+  }
+  @media (min-width: 52rem) {
+    dl > div {
+      grid-template-columns: minmax(12rem, 1fr) 2fr;
+    }
+    .inquiry {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+</style>

@@ -5,15 +5,19 @@ import AboutSection from "../components/sections/AboutSection.astro";
 import HeroSection from "../components/sections/HeroSection.astro";
 import LunaSection from "../components/sections/LunaSection.astro";
 import LeadDeskSection from "../components/sections/LeadDeskSection.astro";
+import ClientWorkSection from "../components/sections/ClientWorkSection.astro";
 import WorkshopBoard from "../components/workshop/WorkshopBoard.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout>
+<BaseLayout
+  description="An independent software studio for client websites, custom tools, AI, and experimental builds."
+>
   <div id="top" class="site-frame">
     <SiteHeader />
     <main id="main-content" tabindex="-1">
       <HeroSection />
+      <ClientWorkSection />
       <LunaSection />
       <LeadDeskSection />
       <WorkshopBoard />
