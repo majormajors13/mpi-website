@@ -1,8 +1,11 @@
 ---
+import { Image } from "astro:assets";
+import beforeMobile from "../../assets/case-study/mpi-mobile-before.webp";
+import afterMobile from "../../assets/case-study/mpi-mobile-after.webp";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const description =
-  "A production Astro and TypeScript website with a lightweight static architecture, accessible components, and browser-level tests.";
+  "See how Major Problem Industries refreshed its own site so people can find client services, see past work, and send a project inquiry.";
 const priorities = [
   [
     "Architecture // Static first",
@@ -75,6 +78,62 @@ const lessons = [
         </div>
       </div>
     </header>
+
+    <section
+      id="before-after"
+      class="refresh container"
+      aria-labelledby="refresh-title"
+    >
+      <p class="technical-label">In-house website refresh</p>
+      <h2 id="refresh-title">Make it easier to hire MPI.</h2>
+      <p class="refresh__intro">
+        The old homepage led with our products. That made sense as a project
+        showcase, but there wasn’t a dedicated place to see what I could build
+        for a customer or start an inquiry. I kept the look and the projects and
+        moved client work up front.
+      </p>
+      <div class="refresh__comparison">
+        <figure>
+          <figcaption>
+            <strong>Before</strong>
+            <span
+              >The top menu linked to homepage sections. After the intro,
+              visitors went straight into LUNA.</span
+            >
+          </figcaption>
+          <Image
+            src={beforeMobile}
+            alt="Previous mobile homepage showing the LUNA showcase immediately after the intro."
+          />
+        </figure>
+        <figure>
+          <figcaption>
+            <strong>After</strong>
+            <span
+              >Work gets its own page and a spot in the top menu. Client Work
+              comes before the product showcases.</span
+            >
+          </figcaption>
+          <Image
+            src={afterMobile}
+            alt="Updated mobile homepage showing Client Work first, with Explore services and Start an inquiry buttons."
+          />
+        </figure>
+      </div>
+      <p class="refresh__caption">
+        Same phone width, same point on the homepage. Captured from the actual
+        before-and-after builds.
+      </p>
+      <div class="refresh__result">
+        <h3>What changed for visitors</h3>
+        <p>
+          From the homepage, one tap on <strong>Work</strong> opens the services page.
+          Visitors can explain what they need and send an inquiry without opening
+          an email app. I verified a test inquiry arrived in the MPI inbox.
+        </p>
+        <a href="/work-with-mpi">Try the Work page</a>
+      </div>
+    </section>
 
     <section class="proof container" aria-labelledby="proof-title">
       <p class="technical-label">Proof // Live environment</p>
@@ -255,6 +314,69 @@ const lessons = [
     font-weight: 700;
     letter-spacing: 0.09em;
     text-transform: uppercase;
+  }
+  .refresh {
+    padding-block: clamp(var(--space-7), 8vw, 6rem);
+    scroll-margin-top: var(--space-6);
+  }
+  .refresh__intro,
+  .refresh__result p {
+    max-width: var(--content-width-reading);
+    color: var(--color-text-muted);
+  }
+  .refresh__comparison {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    margin-block: var(--space-5) var(--space-3);
+  }
+  .refresh figure {
+    min-width: 0;
+    margin: 0;
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    background: var(--color-surface);
+  }
+  .refresh figcaption {
+    display: grid;
+    gap: var(--space-2);
+    margin-block-end: var(--space-4);
+  }
+  .refresh figcaption strong {
+    color: var(--color-accent-highlight);
+    font-size: 1.2rem;
+  }
+  .refresh figcaption span,
+  .refresh__caption {
+    color: var(--color-text-muted);
+  }
+  .refresh figure img {
+    display: block;
+    width: min(100%, 24.375rem);
+    height: auto;
+    margin-inline: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+  }
+  .refresh__caption {
+    font-size: 0.875rem;
+  }
+  .refresh__result {
+    margin-block-start: var(--space-5);
+    padding-block-start: var(--space-4);
+    border-block-start: 1px solid var(--color-border);
+  }
+  .refresh a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-accent-highlight);
+  }
+  @media (min-width: 45rem) {
+    .refresh__comparison {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   .project-hero {
     min-height: min(52rem, 100vh);

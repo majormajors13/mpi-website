@@ -72,7 +72,7 @@ for (const project of projectPages.slice(1)) {
   });
 }
 
-test("MPI website case study presents live proof without screenshots", async ({
+test("MPI website case study shows the real refresh and preserves live proof", async ({
   page,
 }) => {
   await page.goto("/projects/mpi-website");
@@ -85,8 +85,26 @@ test("MPI website case study presents live proof without screenshots", async ({
   await expect(
     page.getByText("Build // Astro + TypeScript", { exact: true }),
   ).toBeVisible();
-  await expect(page.locator(".capture")).toHaveCount(0);
-  await expect(page.getByRole("img")).toHaveCount(0);
+  const comparison = page.getByRole("region", {
+    name: "Make it easier to hire MPI.",
+  });
+  await expect(comparison).toBeVisible();
+  await expect(comparison.getByRole("img")).toHaveCount(2);
+  for (const image of await comparison.getByRole("img").all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() =>
+        image.evaluate((element) => (element as HTMLImageElement).naturalWidth),
+      )
+      .toBeGreaterThan(0);
+  }
+  await expect(
+    comparison.getByRole("link", { name: "Try the Work page" }),
+  ).toHaveAttribute("href", "/work-with-mpi");
+  await page.goto("/work-with-mpi/");
+  await page.getByRole("link", { name: "See the before and after" }).click();
+  await expect(page).toHaveURL(/\/projects\/mpi-website\/?#before-after$/);
+  await expect(comparison).toBeInViewport();
 
   for (const link of [
     { name: "Explore LUNA", href: "/luna" },
