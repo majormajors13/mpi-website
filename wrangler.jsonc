@@ -6,7 +6,7 @@
   "vars": {
     "MPI_INQUIRY_FROM": "website@notify.majorproblemindustries.com",
     "MPI_INQUIRY_TO": "nathanyel.majors@majorproblemindustries.com",
-    "MPI_INQUIRY_TEST_DIGEST": "f729d5201c1adaa87a9b18be335d8e81eb6436d6bfe5ff4e0d452183849556c5",
+    "MPI_INQUIRY_ENABLED": "true",
   },
   "send_email": [
     {

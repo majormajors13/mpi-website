@@ -26,3 +26,57 @@ test("homepage inquiry opens the dedicated project page and validates required f
     ),
   ).toBeVisible();
 });
+
+test("direct inquiry confirms only an accepted send and keeps a failed draft on mobile", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  const sent: Record<string, string>[] = [];
+  await page.route("**/api/project-inquiry", async (route) => {
+    const request = route.request();
+    if (request.method() === "GET") {
+      await route.fulfill({ json: { available: true } });
+      return;
+    }
+    sent.push(request.postDataJSON());
+    if (sent.length === 1) {
+      await route.fulfill({ status: 502, json: { error: "delivery" } });
+    } else {
+      await route.fulfill({ json: { accepted: true } });
+    }
+  });
+
+  await page.goto("/work-with-mpi/#inquire");
+  const submit = page.getByRole("button", { name: "Send inquiry" });
+  await expect(submit).toBeVisible();
+  await page.getByLabel("Your name").fill("Fixture Owner");
+  await page.getByLabel("Your email").fill("owner@example.com");
+  await page
+    .getByLabel("What would you like to change?")
+    .fill("Make booking easier.");
+  await submit.click();
+  await expect(page.getByRole("status")).toContainText("couldn’t confirm");
+  await expect(page.getByLabel("What would you like to change?")).toHaveValue(
+    "Make booking easier.",
+  );
+  await expect(
+    page.getByRole("button", { name: "Open email draft instead" }),
+  ).toBeVisible();
+
+  await submit.click();
+  await expect(page.getByRole("status")).toContainText("Inquiry sent.");
+  await expect(page.getByLabel("What would you like to change?")).toHaveValue(
+    "",
+  );
+  await expect(
+    page.getByRole("button", { name: "Open email draft instead" }),
+  ).toBeHidden();
+  expect(sent).toHaveLength(2);
+  expect(sent[0]).toMatchObject({
+    email: "owner@example.com",
+    details: "Make booking easier.",
+  });
+  expect(
+    await page.locator("html").evaluate((html) => html.scrollWidth),
+  ).toBeLessThanOrEqual(375);
+});

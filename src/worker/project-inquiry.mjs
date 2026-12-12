@@ -1,4 +1,4 @@
-/* global Response, URL, TextDecoder, TextEncoder, crypto */
+/* global Response, URL, TextDecoder */
 const route = "/api/project-inquiry";
 const productionOrigin = "https://majorproblemindustries.com";
 const maxBytes = 8192;
@@ -106,30 +106,7 @@ export default {
     if (request.headers.get("Origin") !== origin || url.origin !== origin) {
       return result(403, { error: "origin" });
     }
-    if (!ready) {
-      // Temporary controlled production smoke test. Public readiness remains off.
-      const key = request.headers.get("X-MPI-Delivery-Check");
-      if (!env.MPI_INQUIRY_TEST_DIGEST || !key || !/^[0-9a-f]{64}$/.test(key)) {
-        return result(503, { error: "unavailable" });
-      }
-      const hash = await crypto.subtle.digest(
-        "SHA-256",
-        new TextEncoder().encode(key),
-      );
-      const digest = Array.from(new Uint8Array(hash), (byte) =>
-        byte.toString(16).padStart(2, "0"),
-      ).join("");
-      if (
-        digest !== env.MPI_INQUIRY_TEST_DIGEST ||
-        !env.MPI_EMAIL?.send ||
-        !email.test(env.MPI_INQUIRY_FROM || "") ||
-        !email.test(env.MPI_INQUIRY_TO || "") ||
-        !env.MPI_INQUIRY_RATE?.limit ||
-        !env.MPI_INQUIRY_TOTAL?.limit
-      ) {
-        return result(503, { error: "unavailable" });
-      }
-    }
+    if (!ready) return result(503, { error: "unavailable" });
     if (
       request.headers
         .get("Content-Type")
