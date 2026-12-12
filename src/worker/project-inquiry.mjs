@@ -84,6 +84,66 @@ async function readLimited(request) {
   }
 }
 
+function escapeHtml(value) {
+  return value.replace(
+    /[&<>"']/g,
+    (character) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        character
+      ],
+  );
+}
+
+function notification(fields) {
+  const name = escapeHtml(fields.name);
+  const topic = escapeHtml(fields.topic);
+  const reply = escapeHtml(fields.replyTo);
+  const details = escapeHtml(fields.details).replace(/\r\n|\r|\n/g, "<br>");
+  const website = fields.url
+    ? `<tr><th align="left" scope="row" style="padding:6px 14px 6px 0;vertical-align:top;color:#4a4160">Website</th><td style="padding:6px 0;word-break:break-word">${escapeHtml(fields.url)}</td></tr>`
+    : "";
+  return {
+    subject: `MPI inquiry: ${fields.topic} | ${fields.name}`,
+    text: [
+      "MAJOR PROBLEM INDUSTRIES",
+      "New project inquiry",
+      "",
+      `Name: ${fields.name}`,
+      `Reply email: ${fields.replyTo}`,
+      `Project: ${fields.topic}`,
+      ...(fields.url ? [`Website: ${fields.url}`] : []),
+      "",
+      "What they need",
+      fields.details,
+      "",
+      "Reply to this email to reach the person who filled out the form.",
+      "Major Problem Industries | majorproblemindustries.com",
+    ].join("\n"),
+    html: `<!doctype html><html lang="en"><body style="margin:0;background:#f3f0f8;color:#221a31;font-family:Arial,sans-serif">
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f3f0f8"><tr><td align="center" style="padding:20px 10px">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;border:1px solid #e4dbee;background:#ffffff">
+          <tr><td style="padding:24px;background:#251936;color:#ffffff">
+            <p style="margin:0 0 8px;font-size:13px;font-weight:bold;color:#e0cdfc">MAJOR PROBLEM INDUSTRIES</p>
+            <h1 style="margin:0;font-size:25px;line-height:1.25">New project inquiry</h1>
+          </td></tr>
+          <tr><td style="padding:24px;font-size:16px;line-height:1.55">
+            <table width="100%" cellspacing="0" cellpadding="0" style="font-size:15px;line-height:1.45">
+              <tr><th align="left" scope="row" style="padding:6px 14px 6px 0;color:#4a4160">Name</th><td style="padding:6px 0;word-break:break-word">${name}</td></tr>
+              <tr><th align="left" scope="row" style="padding:6px 14px 6px 0;color:#4a4160">Project</th><td style="padding:6px 0">${topic}</td></tr>
+              <tr><th align="left" scope="row" style="padding:6px 14px 6px 0;color:#4a4160">Email</th><td style="padding:6px 0;word-break:break-all">${reply}</td></tr>
+              ${website}
+            </table>
+            <h2 style="margin:21px 0 8px;font-size:17px">What they need</h2>
+            <p style="margin:0;padding:14px;background:#f5f0fb;border-left:3px solid #6c3eaa;overflow-wrap:anywhere">${details}</p>
+            <p style="margin:18px 0 0;font-size:14px;color:#4a4160">Reply to this email to reach the person who filled out the form.</p>
+          </td></tr>
+          <tr><td style="padding:14px 24px;border-top:1px solid #e4dbee;font-size:13px;color:#4a4160">Major Problem Industries<br><a href="https://majorproblemindustries.com/" style="color:#51268b">majorproblemindustries.com</a></td></tr>
+        </table>
+      </td></tr></table>
+    </body></html>`,
+  };
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -139,15 +199,7 @@ export default {
         from: env.MPI_INQUIRY_FROM,
         to: env.MPI_INQUIRY_TO,
         replyTo: fields.replyTo,
-        subject: "New project inquiry from the MPI website",
-        text: [
-          `Name: ${fields.name}`,
-          `Reply email: ${fields.replyTo}`,
-          `Project: ${fields.topic}`,
-          ...(fields.url ? [`Website: ${fields.url}`] : []),
-          "",
-          fields.details,
-        ].join("\n"),
+        ...notification(fields),
       });
       if (!sent?.messageId) return result(502, { error: "delivery" });
       return result(200, { accepted: true });

@@ -100,7 +100,7 @@ test("sends only to the configured owner, with the visitor as Reply-To", async (
   assert.equal(message.to, "owner@example.org");
   assert.equal(message.from, "website@example.net");
   assert.equal(message.replyTo, sample.email);
-  assert.equal(message.subject, "New project inquiry from the MPI website");
+  assert.equal(message.subject, "MPI inquiry: Website | Fictional Customer");
   assert.ok(message.text.includes(sample.details));
 });
 
@@ -170,4 +170,27 @@ test("rate limits, sending rejection and missing acknowledgement never show succ
   env.MPI_EMAIL.send = async () => ({});
   assert.equal((await post(env)).status, 502);
   assert.equal(messages.length, 0);
+});
+
+test("formats a plain-text fallback and escapes visitor input in styled emails", async () => {
+  const { env, messages } = fixture();
+  const fields = {
+    ...sample,
+    name: "Fixture & Company",
+    url: "",
+    details: '<img src="https://example.com" onerror="alert(1)">\nLine 2',
+  };
+  assert.equal((await post(env, fields)).status, 200);
+  const [message] = messages;
+  assert.ok(message.text.includes(fields.details));
+  assert.ok(message.html.includes("Fixture &amp; Company"));
+  assert.ok(message.html.includes("&lt;img src=&quot;"));
+  assert.ok(message.html.includes("&gt;<br>Line 2"));
+  assert.ok(!message.html.includes("<img"));
+  assert.ok(
+    !message.html.includes(
+      'scope="row" style="padding:6px 14px 6px 0;vertical-align:top',
+    ),
+  );
+  assert.ok(message.html.includes("Reply to this email"));
 });
