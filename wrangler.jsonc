@@ -2,7 +2,36 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "mpi-website",
   "compatibility_date": "2026-08-28",
+  "main": "./src/worker/project-inquiry.mjs",
+  "vars": {
+    "MPI_INQUIRY_FROM": "website@notify.majorproblemindustries.com",
+    "MPI_INQUIRY_TO": "nathanyel.majors@majorproblemindustries.com",
+    "MPI_INQUIRY_TEST_DIGEST": "f729d5201c1adaa87a9b18be335d8e81eb6436d6bfe5ff4e0d452183849556c5",
+  },
+  "send_email": [
+    {
+      "name": "MPI_EMAIL",
+      "allowed_destination_addresses": [
+        "nathanyel.majors@majorproblemindustries.com",
+      ],
+      "allowed_sender_addresses": ["website@notify.majorproblemindustries.com"],
+    },
+  ],
+  "ratelimits": [
+    {
+      "name": "MPI_INQUIRY_RATE",
+      "namespace_id": "121201",
+      "simple": { "limit": 4, "period": 60 },
+    },
+    {
+      "name": "MPI_INQUIRY_TOTAL",
+      "namespace_id": "121202",
+      "simple": { "limit": 25, "period": 60 },
+    },
+  ],
   "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/project-inquiry", "/api/project-inquiry/"],
     "directory": "./dist",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
