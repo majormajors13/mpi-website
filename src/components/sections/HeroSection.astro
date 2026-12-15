@@ -14,6 +14,7 @@ import StatusLabel from "../StatusLabel.astro";
         websites and custom tools for clients, and I still make room for
         ambitious experiments and the ideas I can’t leave alone.
       </p>
+      <a class="hero__action" href="/work-with-mpi/">Work with MPI</a>
     </div>
 
     <div class="hero__visual">
@@ -122,6 +123,28 @@ import StatusLabel from "../StatusLabel.astro";
     font-size: clamp(1rem, 2vw, 1.125rem);
   }
 
+  .hero__action {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    margin-block-start: var(--space-5);
+    padding-inline: var(--space-5);
+    border: 1px solid var(--color-accent-highlight);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .hero__action:hover,
+  .hero__action:focus-visible {
+    border-color: var(--color-text-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
   .hero__visual {
     width: min(100%, 37.5rem);
     margin-inline: auto;
@@ -182,6 +205,7 @@ import StatusLabel from "../StatusLabel.astro";
   @media (min-width: 60rem) {
     .hero__inner {
       grid-template-columns: minmax(0, 1.08fr) minmax(18rem, 0.92fr);
+      padding-block: clamp(var(--space-7), 6vw, 5.5rem);
     }
   }
 
