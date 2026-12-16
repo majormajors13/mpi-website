@@ -204,4 +204,39 @@ export const lunaHistory: LunaHistoryRecord[] = [
     checkpointVersion: "2.0.0.dev0",
     metricsNote: "Pytest shows collected test cases for this checkpoint.",
   },
+  {
+    id: "v2-1-windows",
+    label: "v2.1",
+    eraTitle: "Private Windows Release",
+    status: "Complete for private Windows use",
+    problem:
+      "Turn the v2.0 prerelease into an installable Windows build that can be identified, tested, and recovered without relying on the development checkout.",
+    change:
+      "Made the installed application the acceptance target. Reconciled launcher and runtime provenance, hardened backup and restore, and verified the key workflows inside the native Windows host.",
+    result:
+      "Accepted for private Windows use after isolated clean-install testing and a green source check run. This is not a public download.",
+    learned:
+      "Passing source checks is not enough. The installed app must identify its build, preserve working behavior, and reject unsafe restore targets.",
+    deliveredScope: [
+      "Clean Windows install, first-owner sign-in, and local chat persistence after restart",
+      "Knowledge, Graph, and Review Inbox flows in the installed app",
+      "Exact-source citations in the native host, with sign-in required",
+      "Backup and restore safeguards plus launcher lifecycle checks",
+    ],
+    deviation:
+      "The finish line was deliberately private Windows use. Phone access, multi-device sync, voice quality, and public distribution remain separate tracks.",
+    developmentIssues: [
+      "Installed builds could diverge from the source being tested",
+      "Packaging could retain a stale or missing optional voice worker",
+      "Restore and citation behavior needed proof in the installed host",
+    ],
+    resolutions: [
+      "Validated the runtime and launcher together in an isolated clean install",
+      "Added packaging checks for the optional voice worker while preserving the existing voice engine",
+      "Verified exact citation targets and confirmed restore refused corrupt backups or nonempty targets",
+    ],
+    metrics: { productionLoc: null, testLoc: null, pytestCollected: null },
+    metricsNote:
+      "Seven final source checks passed. Comparable code and collected-test counts have not been published for this checkpoint.",
+  },
 ];

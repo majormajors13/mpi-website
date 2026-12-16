@@ -44,8 +44,8 @@ export interface LunaHistoryRecord {
   developmentIssues: string[];
   resolutions: string[];
   metrics: {
-    productionLoc: number;
-    testLoc: number;
+    productionLoc: number | null;
+    testLoc: number | null;
     pytestCollected: number | null;
   };
   checkpointVersion?: string;

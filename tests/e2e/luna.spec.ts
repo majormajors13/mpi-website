@@ -60,12 +60,12 @@ for (const viewport of [
 test("LUNA timeline loads with every chapter collapsed", async ({ page }) => {
   await page.goto("/luna");
   const controls = page.locator("[data-version-toggle]");
-  await expect(controls).toHaveCount(6);
+  await expect(controls).toHaveCount(7);
   expect(
     await controls.evaluateAll((elements) =>
       elements.map((element) => element.getAttribute("aria-expanded")),
     ),
-  ).toEqual(Array(6).fill("false"));
+  ).toEqual(Array(7).fill("false"));
   await expect(page.locator("[data-version-panel]:visible")).toHaveCount(0);
   await expect(page.getByRole("tablist")).toHaveCount(0);
   await expect(page.getByRole("tab")).toHaveCount(0);
@@ -249,3 +249,28 @@ test("LUNA showcase has no serious or critical axe violations", async ({
 
   expect(highImpactViolations).toEqual([]);
 });
+
+for (const width of [390, 1440]) {
+  test(`LUNA v2.1 private acceptance card works at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/luna");
+    const control = page.locator('[data-version-toggle="v2-1-windows"]');
+    const panel = page.locator('[data-version-panel="v2-1-windows"]');
+    await expect(control).toContainText("Complete for private Windows use");
+    await expect(panel).toBeHidden();
+    await control.click();
+    await expect(panel).toBeVisible();
+    await expect(panel).toContainText("This is not a public download.");
+    await expect(panel).toContainText("nonempty targets");
+    await expect(panel.locator(".record-metrics dd")).toHaveText([
+      "Unavailable",
+      "Unavailable",
+      "Unavailable",
+    ]);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  });
+}

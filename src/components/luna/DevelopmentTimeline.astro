@@ -1,8 +1,12 @@
 ---
 import { lunaHistory } from "../../data/luna-history";
 const exactNumber = new Intl.NumberFormat("en-US");
-const compactNumber = (value: number) =>
-  value < 1000 ? String(value) : `${(value / 1000).toFixed(1)}K`;
+const compactNumber = (value: number | null) =>
+  value === null
+    ? "-"
+    : value < 1000
+      ? String(value)
+      : `${(value / 1000).toFixed(1)}K`;
 const pytestDefinition =
   "Collected pytest cases at the selected historical repository checkpoint.";
 ---
@@ -163,14 +167,20 @@ const pytestDefinition =
                       <>
                         <dt>Prod LOC</dt>
                         <dd>
-                          {exactNumber.format(record.metrics.productionLoc)}
+                          {record.metrics.productionLoc === null
+                            ? "Unavailable"
+                            : exactNumber.format(record.metrics.productionLoc)}
                         </dd>
                       </>
                     </div>
                     <div>
                       <>
                         <dt>Test LOC</dt>
-                        <dd>{exactNumber.format(record.metrics.testLoc)}</dd>
+                        <dd>
+                          {record.metrics.testLoc === null
+                            ? "Unavailable"
+                            : exactNumber.format(record.metrics.testLoc)}
+                        </dd>
                       </>
                     </div>
                     <div>
