@@ -235,8 +235,8 @@ export const lunaHistory: LunaHistoryRecord[] = [
       "Added packaging checks for the optional voice worker while preserving the existing voice engine",
       "Verified exact citation targets and confirmed restore refused corrupt backups or nonempty targets",
     ],
-    metrics: { productionLoc: null, testLoc: null, pytestCollected: null },
+    metrics: { productionLoc: 125639, testLoc: 71881, pytestCollected: 2930 },
     metricsNote:
-      "Seven final source checks passed. Comparable code and collected-test counts have not been published for this checkpoint.",
+      "Measured at the accepted private Windows source revision (2ddca232). LOC counts physical lines in tracked Python, web, native, installer and shell source, including blanks and comments. Test source lives under tests/; fixtures, dependency and build-output directories are excluded. Earlier chapters use their original audits. Pytest is the Windows collection total, not a pass count.",
   },
 ];

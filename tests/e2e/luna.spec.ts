@@ -265,9 +265,9 @@ for (const width of [390, 1440]) {
     await expect(panel).toContainText("This is not a public download.");
     await expect(panel).toContainText("nonempty targets");
     await expect(panel.locator(".record-metrics dd")).toHaveText([
-      "Unavailable",
-      "Unavailable",
-      "Unavailable",
+      "125,639",
+      "71,881",
+      "2,930",
     ]);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
