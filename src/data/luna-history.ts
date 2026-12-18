@@ -11,7 +11,7 @@ export const lunaHistory: LunaHistoryRecord[] = [
     change:
       "The scope grew from a basic modular agent into a governed local tool platform.",
     result:
-      "A stable governed base for later interaction and reasoning systems.",
+      "The v0.5.5 source marks the architecture and authoring freeze. It does not establish installed-app acceptance.",
     learned:
       "Extensibility needs explicit authority and safety boundaries before capability growth.",
     deliveredScope: [
@@ -31,7 +31,9 @@ export const lunaHistory: LunaHistoryRecord[] = [
       "Workspace sandbox, approval loop, and audit logging",
       "v0.5.5 architecture and authoring freeze",
     ],
-    metrics: { productionLoc: 3383, testLoc: 575, pytestCollected: null },
+    metrics: { productionLoc: 6009, testLoc: 865, pytestCollected: null },
+    metricsNote:
+      "Physical LOC at v0.5.5 (c032972), measured with the same rules as v2.1. A pytest collection total at this revision could not be verified.",
   },
   {
     id: "stable-core",
@@ -41,29 +43,32 @@ export const lunaHistory: LunaHistoryRecord[] = [
     problem:
       "Transform LUNA from an architecture-focused foundation into a stable interactive text-and-voice system.",
     change:
-      "Voice integration and cognitive interaction increased the need for fallback behavior and runtime stabilization.",
+      "Voice integration increased the need for fallback behavior and runtime stabilization.",
     result:
-      "A stable interactive core supporting text, voice, and governed reasoning workflows.",
+      "The tagged v1.0 core had text and optional speech paths. This is not evidence of device-level voice acceptance.",
     learned:
       "Optional rich interaction should degrade gracefully without destabilizing the core.",
     deliveredScope: [
       "Interactive personas, streaming controls, and inspection workflows",
       "Speech capture, transcription, synthesis, playback, and voice profiles",
-      "LUCID/cognitive-loop work and sustained core hardening",
+      "Core runtime hardening and fallback behavior",
     ],
     deviation:
-      "Interaction work expanded into voice and cognitive systems that required stronger fallback and stability behavior.",
+      "Interaction work added optional voice engines and a sidecar. LUCID is covered in the next era.",
     developmentIssues: [
       "Optional voice-engine dependencies",
       "Voice sidecar and session reliability",
       "Performance and release stability",
+      "The retained v1.0 source check records a failed test job",
     ],
     resolutions: [
       "Optional voice isolation and fallback behavior",
       "Hardened sessions, streaming, CI, and runtime paths",
       "Stable v1.0 core endpoint",
     ],
-    metrics: { productionLoc: 11695, testLoc: 2560, pytestCollected: 179 },
+    metrics: { productionLoc: 18818, testLoc: 3923, pytestCollected: null },
+    metricsNote:
+      "Physical LOC at v1.0.0 (f4a9297), measured with the same rules as v2.1. A pytest collection total at this revision could not be verified.",
   },
   {
     id: "knowledge-era",
@@ -73,41 +78,44 @@ export const lunaHistory: LunaHistoryRecord[] = [
     problem:
       "Extend LUNA from interaction into structured research and higher-order reasoning workflows.",
     change:
-      "Research routing expanded into durable knowledge organization and explicit goal planning.",
-    result: "LUNA gained durable research, knowledge, and planning subsystems.",
+      "Research routing expanded into LUCID, durable knowledge organization, and explicit goal planning.",
+    result:
+      "LUNA gained durable research and knowledge tools and a proposal-only Planner backend. This checkpoint did not deliver a Planner workspace or operator UI.",
     learned:
       "Research becomes reusable only when evidence, knowledge, and planned action have explicit boundaries.",
     deliveredScope: [
       "Structured research and research journaling",
       "Knowledge Vault",
-      "Planner Goal Engine and proposal-oriented planning",
-      "Research, knowledge, and planning workspaces",
+      "Planner backend for goals, plans, tasks, and a Decision Journal",
+      "LUCID cognitive workflows and proposal-only links between systems",
     ],
     deviation:
-      "Research routing grew into distinct Vault and Planner ownership boundaries.",
+      "The Planner backend could produce proposals. This checkpoint did not deliver a Planner workspace or operator UI.",
     developmentIssues: [
       "Evidence and provenance structure",
       "Coordination across Research, Vault, and planning",
-      "Continued subsystem hardening",
+      "Continued subsystem hardening; the retained v1.5 test job was not green",
     ],
     resolutions: [
       "Structured research artifacts and journals",
       "Dedicated Vault organization and inspection",
       "Proposal-first Planner Goal Engine",
     ],
-    metrics: { productionLoc: 37263, testLoc: 16631, pytestCollected: 891 },
+    metrics: { productionLoc: 55298, testLoc: 26351, pytestCollected: null },
+    metricsNote:
+      "Physical LOC at v1.5 completion (115863c), measured with the same rules as v2.1. A pytest collection total at this revision could not be verified.",
   },
   {
     id: "identity-security",
     label: "v1.6–v1.7",
     eraTitle: "Identity & Security",
-    status: "Released",
+    status: "Tagged source milestone",
     problem:
       "Add multi-user identity, workspace scope, onboarding, and secure account access.",
     change:
       "Basic identity work broadened into formal security and administrative hardening.",
     result:
-      "LUNA moved from primarily local identity assumptions to hardened multi-user access control.",
+      "The tagged source added scoped multi-user access control. A user-facing rollout was not verified.",
     learned:
       "Identity is not complete until tenancy, session lifecycle, auditability, and administrative authority are distinct.",
     deliveredScope: [
@@ -121,26 +129,28 @@ export const lunaHistory: LunaHistoryRecord[] = [
     developmentIssues: [
       "OAuth trust boundaries",
       "Session revocation and cache safety",
-      "Ambiguity between ownership and platform administration",
+      "Separating ownership from platform administration; retained test and bootstrap jobs did not pass",
     ],
     resolutions: [
       "Signed state and explicit scope gates",
       "Revocable sessions and append-only authentication audits",
       "Separate platform-admin authority and routes",
     ],
-    metrics: { productionLoc: 42137, testLoc: 19129, pytestCollected: 1038 },
+    metrics: { productionLoc: 61580, testLoc: 30043, pytestCollected: null },
+    metricsNote:
+      "Physical LOC at v1.7.0 (482b463), measured with the same rules as v2.1. A pytest collection total at this revision could not be verified.",
   },
   {
     id: "governed-business",
     label: "v1.8–v1.9.5",
     eraTitle: "Governed Business & Hardening",
-    status: "Released",
+    status: "Tagged source milestone",
     problem:
       "Extend LUNA into evidence-aware business analysis and governed revenue-oriented planning without unsafe autonomous execution.",
     change:
       "The scope remained deliberately backend-first and emphasized governance over autonomous execution.",
     result:
-      "Governed business and revenue-planning primitives ready for later operator-facing integration.",
+      "The tagged source could draft governed business and revenue plans, not execute live revenue workflows. A user-facing rollout was not verified.",
     learned:
       "Business automation should begin with reviewable evidence-backed proposals rather than hidden side effects.",
     deliveredScope: [
@@ -150,31 +160,33 @@ export const lunaHistory: LunaHistoryRecord[] = [
       "Provenance, citation, deduplication, export, and readiness hardening",
     ],
     deviation:
-      "The era intentionally prioritized governed backend contracts rather than a full customer-facing interface.",
+      "This milestone covered reviewable backend drafts, not a customer-facing interface or live execution.",
     developmentIssues: [
       "Provenance and citation integrity",
       "Tenant and authentication scope regressions",
       "Duplicate outputs and accidental side effects",
-      "Stable export and ingestion boundaries",
+      "Stable export and ingestion boundaries; retained test and bootstrap jobs did not pass",
     ],
     resolutions: [
       "Typed evidence-linked artifacts",
       "Proposal-only gates and scope regression tests",
       "Deterministic provenance, deduplication, and stable JSON seams",
     ],
-    metrics: { productionLoc: 47227, testLoc: 21087, pytestCollected: 1136 },
+    metrics: { productionLoc: 67758, testLoc: 32986, pytestCollected: null },
+    metricsNote:
+      "Physical LOC at v1.9.5 (41c11a8), measured with the same rules as v2.1. A pytest collection total at this revision could not be verified.",
   },
   {
     id: "v2-closure",
     label: "v2.0",
-    eraTitle: "Release Closure / Prerelease",
-    status: "Prerelease / Release Closure",
+    eraTitle: "Windows Release Candidate",
+    status: "Tagged release candidate",
     problem:
       "Reconcile accumulated v1.x capabilities into a coherent, installable, operator-facing product and close release-critical architecture gaps.",
     change:
       "v2 became an integration and productization release rather than a new collection of backend subsystems.",
     result:
-      "A committed v2 prerelease with integrated UI and Windows packaging, still awaiting a formal tag and final release decision.",
+      "The v2.0.0 tag exists. Source records show an integrated UI and Windows packaging. Clean-machine acceptance, signing, and the owner’s release decision were not verified for this checkpoint.",
     learned:
       "Release closure is primarily the work of reconciling authority, lifecycle, interfaces, and packaging—not relabeling inherited features as new.",
     deliveredScope: [
@@ -182,7 +194,7 @@ export const lunaHistory: LunaHistoryRecord[] = [
       "End-to-end UI integration of inherited Research, Knowledge, Planning, Business, LUCID, ingestion, and graph systems",
       "Authoritative schema, runtime, storage, concurrency, and crash-consistency behavior",
       "Cookie-only sessions, passkeys, first-owner bootstrap, and account/admin hardening",
-      "Windows launcher, WebView2 host, private runtime, installer, backup/restore, and release-acceptance pipeline",
+      "Windows launcher, WebView2 host, private runtime, installer, backup/restore, and an acceptance test pipeline",
     ],
     deviation:
       "The release focused on integrating and hardening inherited systems instead of presenting them as new v2 subsystems.",
@@ -192,6 +204,7 @@ export const lunaHistory: LunaHistoryRecord[] = [
       "Installed-runtime and desktop lifecycle failures",
       "Concurrency and schema consistency",
       "Authentication and onboarding suitable for packaged use",
+      "Retained CI: Windows runtime and smoke jobs passed, but the Test step failed",
     ],
     resolutions: [
       "Canonical route and API ownership",
@@ -200,9 +213,10 @@ export const lunaHistory: LunaHistoryRecord[] = [
       "Supervised launcher, native host, installer, and release validation",
       "Browser-session and bootstrap redesign",
     ],
-    metrics: { productionLoc: 75798, testLoc: 32642, pytestCollected: 1899 },
-    checkpointVersion: "2.0.0.dev0",
-    metricsNote: "Pytest shows collected test cases for this checkpoint.",
+    metrics: { productionLoc: 110234, testLoc: 51927, pytestCollected: null },
+    metricsNote:
+      "Physical LOC at v2.0.0 (4166dce), measured with the same rules as v2.1. A pytest collection total at this revision could not be verified.",
+    checkpointVersion: "2.0.0",
   },
   {
     id: "v2-1-windows",

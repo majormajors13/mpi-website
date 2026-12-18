@@ -95,12 +95,12 @@ test("LUNA publishes audited checkpoint metrics from the authoritative history",
 }) => {
   await page.goto("/luna");
   const expected = [
-    ["foundation", "3,383", "575", "Unavailable"],
-    ["stable-core", "11,695", "2,560", "179"],
-    ["knowledge-era", "37,263", "16,631", "891"],
-    ["identity-security", "42,137", "19,129", "1,038"],
-    ["governed-business", "47,227", "21,087", "1,136"],
-    ["v2-closure", "75,798", "32,642", "1,899"],
+    ["foundation", "6,009", "865", "Unavailable"],
+    ["stable-core", "18,818", "3,923", "Unavailable"],
+    ["knowledge-era", "55,298", "26,351", "Unavailable"],
+    ["identity-security", "61,580", "30,043", "Unavailable"],
+    ["governed-business", "67,758", "32,986", "Unavailable"],
+    ["v2-closure", "110,234", "51,927", "Unavailable"],
   ] as const;
 
   for (const [id, production, testCode, pytest] of expected) {
@@ -111,9 +111,14 @@ test("LUNA publishes audited checkpoint metrics from the authoritative history",
     await expect(metrics).toContainText(production);
     await expect(metrics).toContainText(testCode);
     await expect(metrics).toContainText(pytest);
+    await expect(metrics).toContainText(
+      "A pytest collection total at this revision could not be verified.",
+    );
   }
 
   const timeline = page.locator("[data-development-timeline]");
+  await expect(timeline).not.toContainText("still awaiting a formal tag");
+  await expect(timeline).not.toContainText("2.0.0.dev0");
   await expect(timeline).not.toContainText("76,962");
   await expect(timeline).not.toContainText("33,099");
   await expect(timeline).not.toContainText("1,938");
@@ -135,6 +140,9 @@ test("LUNA assigns capabilities to their audited introduction eras", async ({
   await expect(
     page.locator('[data-version-panel="knowledge-era"]'),
   ).toContainText("Knowledge Vault");
+  await expect(
+    page.locator('[data-version-panel="knowledge-era"]'),
+  ).toContainText("did not deliver a Planner workspace or operator UI");
   await expect(
     page.locator('[data-version-panel="governed-business"]'),
   ).toContainText("Business Assistant");
@@ -172,6 +180,12 @@ for (const viewport of [
     const metrics = page.locator(
       '[data-version-panel="v2-closure"] .record-metrics',
     );
+    const panel = page.locator('[data-version-panel="v2-closure"]');
+    await expect(panel).toContainText("The v2.0.0 tag exists.");
+    await expect(panel).toContainText("were not verified for this checkpoint.");
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(viewport.width);
     await expect(metrics).toHaveCount(1);
     await expect(metrics.locator("dl > div")).toHaveCount(3);
     await expect(metrics.locator("dt")).toHaveText([
@@ -180,9 +194,9 @@ for (const viewport of [
       "Pytest",
     ]);
     await expect(metrics.locator("dd")).toHaveText([
-      "75,798",
-      "32,642",
-      "1,899",
+      "110,234",
+      "51,927",
+      "Unavailable",
     ]);
     expect(
       await metrics
@@ -209,7 +223,7 @@ test("LUNA removes the obsolete architecture artifact without an empty shell", a
   await expect(page.locator("[data-evidence-open]")).toHaveCount(0);
   await expect(page.locator(".development-record__evidence")).toHaveCount(0);
   await expect(main).toContainText(
-    "Pytest shows collected test cases for this checkpoint.",
+    "A pytest collection total at this revision could not be verified.",
   );
 });
 
@@ -233,7 +247,7 @@ test("LUNA showcase reflows at 200% text size", async ({ page }) => {
   expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth);
   await expect(
     page.locator('[data-version-panel="v2-closure"] .record-metrics dd'),
-  ).toHaveText(["75,798", "32,642", "1,899"]);
+  ).toHaveText(["110,234", "51,927", "Unavailable"]);
 });
 
 test("LUNA showcase has no serious or critical axe violations", async ({
