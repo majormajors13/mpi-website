@@ -60,12 +60,12 @@ for (const viewport of [
 test("LUNA timeline loads with every chapter collapsed", async ({ page }) => {
   await page.goto("/luna");
   const controls = page.locator("[data-version-toggle]");
-  await expect(controls).toHaveCount(7);
+  await expect(controls).toHaveCount(9);
   expect(
     await controls.evaluateAll((elements) =>
       elements.map((element) => element.getAttribute("aria-expanded")),
     ),
-  ).toEqual(Array(7).fill("false"));
+  ).toEqual(Array(9).fill("false"));
   await expect(page.locator("[data-version-panel]:visible")).toHaveCount(0);
   await expect(page.getByRole("tablist")).toHaveCount(0);
   await expect(page.getByRole("tab")).toHaveCount(0);
@@ -101,6 +101,8 @@ test("LUNA publishes audited checkpoint metrics from the authoritative history",
     ["identity-security", "61,580", "30,043", "Unavailable"],
     ["governed-business", "67,758", "32,986", "Unavailable"],
     ["v2-closure", "110,234", "51,927", "Unavailable"],
+    ["v2-2-intake", "129,500", "76,140", "Unavailable"],
+    ["v2-2-5-library", "130,850", "76,953", "Unavailable"],
   ] as const;
 
   for (const [id, production, testCode, pytest] of expected) {
@@ -112,13 +114,17 @@ test("LUNA publishes audited checkpoint metrics from the authoritative history",
     await expect(metrics).toContainText(testCode);
     await expect(metrics).toContainText(pytest);
     await expect(metrics).toContainText(
-      "A pytest collection total at this revision could not be verified.",
+      id.startsWith("v2-2-")
+        ? "The pytest collection total is not reported here."
+        : "A pytest collection total at this revision could not be verified.",
     );
   }
 
   const timeline = page.locator("[data-development-timeline]");
   await expect(timeline).not.toContainText("still awaiting a formal tag");
   await expect(timeline).not.toContainText("2.0.0.dev0");
+  await expect(timeline).not.toContainText("v2.3");
+  await expect(timeline.locator('a[href$=".exe"]')).toHaveCount(0);
   await expect(timeline).not.toContainText("76,962");
   await expect(timeline).not.toContainText("33,099");
   await expect(timeline).not.toContainText("1,938");

@@ -253,4 +253,65 @@ export const lunaHistory: LunaHistoryRecord[] = [
     metricsNote:
       "Measured at the accepted private Windows source revision (2ddca232). LOC counts physical lines in tracked Python, web, native, installer and shell source, including blanks and comments. Test source lives under tests/; fixtures, dependency and build-output directories are excluded. Earlier chapters use their original audits. Pytest is the Windows collection total, not a pass count.",
   },
+  {
+    id: "v2-2-intake",
+    label: "v2.2",
+    eraTitle: "Intelligent Intake",
+    status: "Complete for private Windows use",
+    problem:
+      "Make imported conversations and notes useful inside LUNA without treating imported material as automatically trusted.",
+    change:
+      "Added review and filing workflows for imported chat archives and Obsidian vault content.",
+    result:
+      "The private Windows candidate passed clean-install and upgrade checks and was installed for daily use. This was not a public release.",
+    deliveredScope: [
+      "Chat archive import with reviewable filing suggestions",
+      "Obsidian vault intake and saved notes in the workspace",
+      "Scoped review, approval, and reversal for filing decisions",
+    ],
+    deviation: "Intake and review shipped before broader preference learning.",
+    developmentIssues: [
+      "Imported material needed scope controls and a reversible filing workflow",
+      "Source checks did not prove the packaged migration was safe",
+    ],
+    resolutions: [
+      "Kept filing decisions reviewable and reversible",
+      "Verified the exact private Windows candidate in clean-install and upgrade tests",
+    ],
+    metrics: { productionLoc: 129500, testLoc: 76140, pytestCollected: null },
+    metricsNote:
+      "Physical LOC at the private v2.2 source checkpoint, counted with the same rules as v2.1. The pytest collection total is not reported here.",
+  },
+  {
+    id: "v2-2-5-library",
+    label: "v2.2.5",
+    eraTitle: "Library Reliability",
+    status: "Complete for private Windows use",
+    problem:
+      "A normal reload could bring back the older sidebar instead of preserving the Library.",
+    change:
+      "Corrected WebView asset revalidation so the current Library survives a normal reload.",
+    result:
+      "Verified a clean install and upgrade of the private Windows candidate. The daily app kept the Library and existing saved notes after a normal reload.",
+    learned:
+      "A forced refresh can hide a cache bug that still affects everyday use.",
+    deliveredScope: [
+      "Obsidian-style Library sidebar in the daily Windows app",
+      "Normal-reload recovery without requiring a hard refresh",
+      "Preserved existing saved notes during the tested upgrade",
+    ],
+    deviation:
+      "Startup tuning, voice polish, and iPhone verification were kept separate. No public installer is offered.",
+    developmentIssues: [
+      "Cached shell assets could restore the wrong sidebar",
+      "An upgrade needed to preserve the existing Library, not just render a fresh one",
+    ],
+    resolutions: [
+      "Revalidated the affected WebView assets on normal reload",
+      "Verified clean installation, upgrade, and retained Library state",
+    ],
+    metrics: { productionLoc: 130850, testLoc: 76953, pytestCollected: null },
+    metricsNote:
+      "Physical LOC at the exact v2.2.5 private Windows source checkpoint, counted with the same rules as v2.1. The pytest collection total is not reported here.",
+  },
 ];
