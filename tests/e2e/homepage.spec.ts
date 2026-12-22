@@ -386,7 +386,14 @@ test("website and software work has a direct entry without replacing project sec
   const sectionIds = await page
     .locator("main section[id]")
     .evaluateAll((sections) => sections.map((section) => section.id));
-  expect(sectionIds[0]).toBe("client-work");
+  // Preserve the owner-approved project-first order from f201707.
+  expect(sectionIds).toEqual([
+    "luna",
+    "lead-desk",
+    "workshop",
+    "client-work",
+    "about",
+  ]);
   for (const selector of ["#luna", "#lead-desk", "#workshop", "#about"]) {
     await expect(page.locator(selector)).toHaveCount(1);
   }

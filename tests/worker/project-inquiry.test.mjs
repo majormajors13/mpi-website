@@ -194,3 +194,19 @@ test("formats a plain-text fallback and escapes visitor input in styled emails",
   );
   assert.ok(message.html.includes("Reply to this email"));
 });
+
+test("accepts the business automation inquiry topic without loosening recipient restrictions", async () => {
+  const { env, messages } = fixture();
+  const result = await post(env, {
+    ...sample,
+    topic: "Business automation",
+    details: "Automate quote request intake.",
+  });
+  assert.equal(result.status, 200);
+  assert.equal(messages.length, 1);
+  assert.equal(messages[0].to, "owner@example.org");
+  assert.equal(
+    messages[0].subject,
+    "MPI inquiry: Business automation | Fictional Customer",
+  );
+});

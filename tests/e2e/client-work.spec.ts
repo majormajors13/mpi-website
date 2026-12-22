@@ -80,3 +80,27 @@ test("direct inquiry confirms only an accepted send and keeps a failed draft on 
     await page.locator("html").evaluate((html) => html.scrollWidth),
   ).toBeLessThanOrEqual(375);
 });
+
+test("business automation is discoverable and routes to the matching inquiry topic", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("link", { name: "Explore business automation" }).click();
+  await expect(page).toHaveURL(/\/work-with-mpi\/?#business-automation$/);
+  await expect(
+    page.getByRole("heading", {
+      name: "Automate the work you repeat every day.",
+    }),
+  ).toBeVisible();
+  await page
+    .getByRole("link", { name: "Discuss a business automation" })
+    .click();
+  await expect(page.getByLabel("What kind of project?")).toHaveValue(
+    "Business automation",
+  );
+  await expect(page.getByLabel("What would you like to change?")).toBeVisible();
+  expect(
+    await page.locator("html").evaluate((html) => html.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+});

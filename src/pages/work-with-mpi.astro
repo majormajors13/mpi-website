@@ -9,7 +9,7 @@ const email = "nathanyel.majors@majorproblemindustries.com";
 
 <BaseLayout
   title="Work with MPI"
-  description="Websites, custom tools, and workflow improvements from Major Problem Industries in North Texas."
+  description="Websites, custom software, and business automation from Major Problem Industries in North Texas."
 >
   <div id="top">
     <SiteHeader />
@@ -57,14 +57,48 @@ const email = "nathanyel.majors@majorproblemindustries.com";
           <p>
             Need a first website or a better home for your business than a
             social profile? I build a mobile-friendly page that shows what you
-            do and gives customers one clear next step: call, book, or request
-            a quote.
+            do and gives customers one clear next step: call, book, or request a
+            quote.
           </p>
           <p>
-            Tell me what customers should be able to do. I’ll confirm the
-            scope and price by email before work starts.
+            Tell me what customers should be able to do. I’ll confirm the scope
+            and price by email before work starts.
           </p>
           <a class="button" href="#inquire">Ask about a starter website</a>
+        </aside>
+      </section>
+
+      <section
+        class="container services"
+        id="business-automation"
+        aria-labelledby="automation-title"
+      >
+        <aside class="service-focus">
+          <StatusLabel label="Business automation" />
+          <h2 id="automation-title">Automate the work you repeat every day.</h2>
+          <p>
+            I build custom business automation around the way your team actually
+            works. Start with one repetitive process, not an overhaul of your
+            entire business.
+          </p>
+          <p>
+            That might mean organizing incoming requests, preparing quotes for
+            approval, tracking follow-ups, keeping records in sync, or turning
+            recurring reports into a repeatable workflow.
+          </p>
+          <p>
+            We map the current process, agree on what should happen
+            automatically and what needs human approval, then build and test a
+            solution. You get a documented process and a clear handoff so you
+            can keep using it.
+          </p>
+          <p>
+            Every workflow is scoped and quoted individually. I'll confirm what
+            your existing tools support before proposing a solution.
+          </p>
+          <a class="button" href="#inquire" data-automation-inquiry
+            >Discuss a business automation</a
+          >
         </aside>
       </section>
 
@@ -164,6 +198,7 @@ const email = "nathanyel.majors@majorproblemindustries.com";
             <option>Website</option>
             <option>Custom software</option>
             <option>Workflow or integration</option>
+            <option>Business automation</option>
             <option>Something else</option>
           </select>
           <label for="inquiry-url"
@@ -297,6 +332,12 @@ const email = "nathanyel.majors@majorproblemindustries.com";
         submit.removeAttribute("aria-disabled");
       }
     });
+    document
+      .querySelector("[data-automation-inquiry]")
+      ?.addEventListener("click", () => {
+        const topic = form.querySelector<HTMLSelectElement>("#inquiry-topic");
+        if (topic) topic.value = "Business automation";
+      });
     form.hidden = false;
     fetch(endpoint, { cache: "no-store", credentials: "same-origin" })
       .then(
