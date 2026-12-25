@@ -112,7 +112,7 @@ test("workshop board exposes real projects without dead bench states", async ({
 }) => {
   await page.goto("/");
   const board = page.locator("#workshop");
-  await expect(board.getByRole("link")).toHaveCount(4);
+  await expect(board.getByRole("link")).toHaveCount(5);
   await expect(
     board.getByRole("link", { name: /Luna Lead Desk/ }),
   ).toHaveAttribute("href", "/lead-desk");

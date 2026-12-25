@@ -60,12 +60,12 @@ for (const viewport of [
 test("LUNA timeline loads with every chapter collapsed", async ({ page }) => {
   await page.goto("/luna");
   const controls = page.locator("[data-version-toggle]");
-  await expect(controls).toHaveCount(9);
+  await expect(controls).toHaveCount(14);
   expect(
     await controls.evaluateAll((elements) =>
       elements.map((element) => element.getAttribute("aria-expanded")),
     ),
-  ).toEqual(Array(9).fill("false"));
+  ).toEqual(Array(14).fill("false"));
   await expect(page.locator("[data-version-panel]:visible")).toHaveCount(0);
   await expect(page.getByRole("tablist")).toHaveCount(0);
   await expect(page.getByRole("tab")).toHaveCount(0);
@@ -123,7 +123,8 @@ test("LUNA publishes audited checkpoint metrics from the authoritative history",
   const timeline = page.locator("[data-development-timeline]");
   await expect(timeline).not.toContainText("still awaiting a formal tag");
   await expect(timeline).not.toContainText("2.0.0.dev0");
-  await expect(timeline).not.toContainText("v2.3");
+  await expect(timeline).toContainText("v2.3");
+  await expect(timeline).toContainText("v2.7");
   await expect(timeline.locator('a[href$=".exe"]')).toHaveCount(0);
   await expect(timeline).not.toContainText("76,962");
   await expect(timeline).not.toContainText("33,099");
@@ -292,5 +293,62 @@ for (const width of [390, 1440]) {
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
+  });
+}
+
+for (const width of [390, 1440]) {
+  test(`New private milestones use existing cards at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/luna");
+    const records = [
+      ["v2-3-context", "132,529", "78,171", "Complete for private Windows use"],
+      ["v2-4-coding", "142,723", "82,901", "Complete for private Windows use"],
+      [
+        "v2-5-knowledge",
+        "146,635",
+        "85,460",
+        "Complete for private Windows use",
+      ],
+      [
+        "v2-6-workflows",
+        "149,690",
+        "87,775",
+        "Complete for private Windows use",
+      ],
+      [
+        "v2-7-integrations",
+        "Unavailable",
+        "Unavailable",
+        "In private development",
+      ],
+    ];
+    for (const [id, prod, tests, status] of records) {
+      const control = page.locator(`[data-version-toggle="${id}"]`);
+      const panel = page.locator(`[data-version-panel="${id}"]`);
+      await expect(control).toContainText(status);
+      await expect(panel).toBeHidden();
+      await control.click();
+      await expect(panel).toBeVisible();
+      await expect(panel.locator(".record-metrics dd")).toHaveText([
+        prod,
+        tests,
+        "Unavailable",
+      ]);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width);
+      await control.click();
+    }
+    await page.goto("/");
+    const client = page
+      .locator("#workshop")
+      .getByRole("link", { name: /NoSquillCuts/ });
+    await expect(client).toHaveAttribute("href", "https://nosquillcuts.com/");
+    await expect(client).toContainText("Live portfolio");
+    await expect(client).toContainText(
+      "Online booking and payments are not live yet",
+    );
   });
 }

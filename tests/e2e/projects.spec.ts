@@ -27,7 +27,7 @@ test("homepage workshop board links to its real project pages", async ({
   await expect(page).toHaveURL("/projects/mpi-website");
 });
 
-test("software index presents three real project destinations", async ({
+test("software index presents four real project destinations", async ({
   page,
 }) => {
   await page.goto("/projects/software");
@@ -36,10 +36,11 @@ test("software index presents three real project destinations", async ({
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "AI & Software",
   );
-  await expect(page.locator(".project-card")).toHaveCount(3);
+  await expect(page.locator(".project-card")).toHaveCount(4);
 
   for (const project of [
     { name: "LUNA", href: "/luna" },
+    { name: "NoSquillCuts", href: "https://nosquillcuts.com/" },
     { name: "Major Problem Industries", href: "/projects/mpi-website" },
     {
       name: "Motionless Moments Photography",

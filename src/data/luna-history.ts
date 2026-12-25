@@ -314,4 +314,184 @@ export const lunaHistory: LunaHistoryRecord[] = [
     metricsNote:
       "Physical LOC at the exact v2.2.5 private Windows source checkpoint, counted with the same rules as v2.1. The pytest collection total is not reported here.",
   },
+  {
+    id: "v2-3-context",
+    label: "v2.3",
+    eraTitle: "User & Context Intelligence",
+    status: "Complete for private Windows use",
+    problem:
+      "Make local context useful for answers without trusting every retained note or guessing unknown personal details.",
+    change:
+      "Expanded context routing and review-only retrieval; separated general knowledge, personal clarification and evidence-based research.",
+    result:
+      "Private Windows clean-install and upgrade acceptance passed for the exact 586-file engineering candidate; source remains private.",
+    learned:
+      "More relevant context is valuable only when uncertainty and provenance stay visible.",
+    deliveredScope: [
+      "Scoped note search and context-aware routing",
+      "General knowledge and research fallback with evidence boundaries",
+      "Native speech recovery with a longer startup grace period",
+    ],
+    deviation:
+      "Public distribution, physical phone voice acceptance and broader crawling are separate from the verified Windows milestone.",
+    developmentIssues: [
+      "Answers needed to distinguish personal context from general knowledge",
+      "Cold voice initialization could exceed the original readiness window",
+    ],
+    resolutions: [
+      "Verified review-only retrieval and scoped context handling",
+      "Extended startup grace and verified installed native recovery",
+    ],
+    metrics: {
+      productionLoc: 132529,
+      testLoc: 78171,
+      pytestCollected: null,
+    },
+    metricsNote:
+      "Physical LOC at private Windows source c80f81b, using the established source categories and fixture exclusions. 71 focused interface checks passed; no full pytest collection total was verified.",
+  },
+  {
+    id: "v2-4-coding",
+    label: "v2.4",
+    eraTitle: "Coding Agent & Measurable Intelligence",
+    status: "Complete for private Windows use",
+    problem:
+      "Advance from context retrieval toward supervised coding, planning, and measurable improvements.",
+    change:
+      "Added benchmark history, recommendation review, governed coding workflows and clearer LUCID summaries.",
+    result:
+      "Private Windows qualification recorded 3,541 Python passes, four skips and 471 interface checks; the daily installation followed with backup protection.",
+    learned:
+      "A passing feature suite does not establish independent coding-agent parity.",
+    deliveredScope: [
+      "Scoped coding and repository audit foundations",
+      "Benchmark history and comparison for supported tasks",
+      "Reviewable recommendations, permission cards and LUCID summaries",
+    ],
+    deviation:
+      "General autonomous code execution and Codex-level equivalence were not established.",
+    developmentIssues: [
+      "Uncertain recommendations and unsafe automatic actions",
+      "Test fixtures and runtime behavior needed independent validation",
+    ],
+    resolutions: [
+      "Owner review and scoped authority enforced",
+      "Retained benchmark history and isolated package acceptance",
+    ],
+    metrics: {
+      productionLoc: 142723,
+      testLoc: 82901,
+      pytestCollected: null,
+    },
+    metricsNote:
+      "Physical LOC at private Windows source 77faa56, using the established source categories and fixture exclusions. 3,541 regression passes, four skips and zero failures; test-only corrections retained. These are run results, not a collection count.",
+  },
+  {
+    id: "v2-5-knowledge",
+    label: "v2.5",
+    eraTitle: "Knowledge Organization & Ranking",
+    status: "Complete for private Windows use",
+    problem:
+      "Turn an accumulating collection of notes into an organized, navigable knowledge base.",
+    change:
+      "Integrated permanent Library hierarchy, learned folder suggestions, semantic retrieval, duplicate review and evidence-linked graph connections.",
+    result:
+      "Private Windows qualification recorded 3,621 Python passes, five skips and 472 interface checks; installation retained notes, chats and settings.",
+    learned:
+      "A meaning match is a candidate for review, not evidence that it answers the question.",
+    deliveredScope: [
+      "Permanent Obsidian-style Library with retained notes and archived chats",
+      "CPU-based meaning search alongside exact matching",
+      "Reviewable duplicate detection, folder recommendations and graph relationships",
+    ],
+    deviation:
+      "Semantic matches and suggested links are not automatically trusted or filed.",
+    developmentIssues: [
+      "Large archives slowed retrieval and made all-note views noisy",
+      "Related-looking passages could be mistaken for answers",
+    ],
+    resolutions: [
+      "Indexed retrieval and an explicit meaning-search option",
+      "Reviewed organization decisions, provenance and original preservation",
+    ],
+    metrics: {
+      productionLoc: 146635,
+      testLoc: 85460,
+      pytestCollected: null,
+    },
+    metricsNote:
+      "Physical LOC at private Windows source e4c6a0f, using the established source categories and fixture exclusions. 3,621 regression passes, five skips, zero failures; 472 interface checks. These are run results, not a collection count.",
+  },
+  {
+    id: "v2-6-workflows",
+    label: "v2.6",
+    eraTitle: "Playbooks & Background Work",
+    status: "Complete for private Windows use",
+    problem:
+      "Carry approved work across interruptions while keeping the interface simple and decisions visible.",
+    change:
+      "Added versioned playbooks, scoped reminders, resumable drafts, a bounded approved background check and supervised-learning evaluation in the Decision Journal.",
+    result:
+      "Private Windows qualification recorded 3,733 Python passes, five skips and 515 interface checks. Six packaged browser workflows and clean installation, upgrade and recovery passed; daily installation retained existing data.",
+    learned:
+      "Continuity requires recoverable actions, pinned plan revisions and explicit permissions, not hidden autonomy.",
+    deliveredScope: [
+      "Editable, owner-reviewed playbook versions and resumable drafts",
+      "Explicit reminder confirmation and bounded approved background checks",
+      "Decision Journal activity, supervised lessons and evaluation history",
+    ],
+    deviation:
+      "Background execution remains bounded; independent assistant-level task success and physical iPhone acceptance are not established.",
+    developmentIssues: [
+      "Interrupted writes could duplicate tasks or revive stale work",
+      "Voice startup and mobile feedback needed clearer recovery",
+    ],
+    resolutions: [
+      "Idempotent recovery and expiry, cancellation and revocation fences",
+      "Restored response reactor, clearer attachment feedback and longer dictation readiness budget",
+    ],
+    metrics: {
+      productionLoc: 149690,
+      testLoc: 87775,
+      pytestCollected: null,
+    },
+    metricsNote:
+      "Physical LOC at private Windows source 4532896, using the established source categories and fixture exclusions. 3,733 regression passes, five skips, zero failures; 515 interface checks. These are run results, not a collection count.",
+  },
+  {
+    id: "v2-7-integrations",
+    label: "v2.7",
+    eraTitle: "Secure Computer & Repository Integrations",
+    status: "In private development",
+    problem:
+      "Enable useful external resource access without granting an assistant unrestricted computer or account authority.",
+    change:
+      "Private development adds project-bound file metadata and Git HEAD inspection, owner connection controls, approvals, revocation and restore safety.",
+    result:
+      "Scoped source and browser checks passed on synthetic resources. No complete installer qualification, daily upgrade, provider integration or public release has occurred.",
+    learned:
+      "Each connector needs real readback, least-privilege scope and verified recovery before it is relied on.",
+    deliveredScope: [
+      "Implemented in private source: exact-file metadata inspection and bounded Git HEAD diagnostics",
+      "Implemented in private source: connect/revoke settings and stale approval blocking",
+      "Verified synthetic desktop and mobile-sized Chromium flows; restored backups do not revive grants",
+    ],
+    deviation:
+      "Native resource enrollment, ordinary conversation routing, broader integrations, physical iPhone and final package qualification remain open.",
+    developmentIssues: [
+      "Changed resources and stale permission grants could violate scope",
+      "A revoked approval needed to appear unavailable in the interface",
+    ],
+    resolutions: [
+      "Rechecked owner, project, file identity and approval generation",
+      "Disabled stale approvals and invalidated grants on restore",
+    ],
+    metrics: {
+      productionLoc: null,
+      testLoc: null,
+      pytestCollected: null,
+    },
+    metricsNote:
+      "No stable checkpoint LOC or full collection count yet. Targeted tests are not enterprise certification or proof of general task success.",
+  },
 ];
