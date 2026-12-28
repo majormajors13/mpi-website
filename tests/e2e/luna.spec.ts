@@ -336,6 +336,17 @@ for (const width of [390, 1440]) {
         tests,
         "Unavailable",
       ]);
+      if (id === "v2-7-integrations") {
+        await expect(panel).toContainText("1,183 backend tests");
+        await expect(panel).toContainText("420 subtests");
+        await expect(panel).toContainText("556 interface checks");
+        await expect(panel).toContainText("564 interface checks");
+        await expect(panel).toContainText("matched byte for byte");
+        await expect(panel).toContainText("fictional TLS provider");
+        await expect(panel).toContainText("Version 2.6 remains the daily build");
+        await expect(panel).toContainText("No public release");
+        await expect(panel).toContainText("v2.8 media work remains design-only");
+      }
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(width);

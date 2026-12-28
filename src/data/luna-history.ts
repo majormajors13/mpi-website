@@ -466,25 +466,25 @@ export const lunaHistory: LunaHistoryRecord[] = [
     problem:
       "Enable useful external resource access without granting an assistant unrestricted computer or account authority.",
     change:
-      "Private development adds project-bound file metadata and Git HEAD inspection, owner connection controls, approvals, revocation and restore safety.",
+      "Private development extends project-bound file and repository inspection with exact GitHub reads, bounded status watches, connection controls, approvals, revocation and restore safety.",
     result:
-      "Scoped source and browser checks passed on synthetic resources. No complete installer qualification, daily upgrade, provider integration or public release has occurred.",
+      "A private Windows candidate passed clean installation and upgrade checks with 1,183 backend tests, 420 subtests and 556 interface checks. A later source checkpoint passed 14 focused repository-watch tests and 564 interface checks; it is not yet packaged. Version 2.6 remains the daily build. Broader live integrations, combined package qualification and physical iPhone acceptance are still open. No public release; v2.8 media work remains design-only.",
     learned:
-      "Each connector needs real readback, least-privilege scope and verified recovery before it is relied on.",
+      "A connector is only as trustworthy as its verified scope, readback and ability to deny an unsafe action. Passing tests is not proof of general autonomy.",
     deliveredScope: [
-      "Implemented in private source: exact-file metadata inspection and bounded Git HEAD diagnostics",
-      "Implemented in private source: connect/revoke settings and stale approval blocking",
-      "Verified synthetic desktop and mobile-sized Chromium flows; restored backups do not revive grants",
+      "Exact file metadata and Git HEAD diagnostics; one authorized GitHub file independently matched byte for byte",
+      "Project-bound connection controls, stale approval blocking, revocation and restore safety",
+      "Bounded public repository status watch verified on fictional metadata through desktop and mobile-sized Chromium; no live polling claimed",
     ],
     deviation:
-      "Native resource enrollment, ordinary conversation routing, broader integrations, physical iPhone and final package qualification remain open.",
+      "Version 2.6 remains the daily build. Broader live integrations, safe write and recovery paths, final combined package qualification and physical iPhone acceptance remain open. No public release; v2.8 media work remains design-only.",
     developmentIssues: [
       "Changed resources and stale permission grants could violate scope",
-      "A revoked approval needed to appear unavailable in the interface",
+      "A read-only Lead Desk transport needed to reject write requests even with a valid fictional write grant",
     ],
     resolutions: [
       "Rechecked owner, project, file identity and approval generation",
-      "Disabled stale approvals and invalidated grants on restore",
+      "Disabled stale approvals, invalidated grants on restore, and verified read-only transport denial before the network with a fictional TLS provider",
     ],
     metrics: {
       productionLoc: null,
@@ -492,6 +492,6 @@ export const lunaHistory: LunaHistoryRecord[] = [
       pytestCollected: null,
     },
     metricsNote:
-      "No stable checkpoint LOC or full collection count yet. Targeted tests are not enterprise certification or proof of general task success.",
+      "No stable LOC or full collection count yet. In addition to the packaged and source checks above, 40 neighboring and 22 focused Lead Desk regressions passed (20 overlap); fictional provider readback stayed unchanged. These are scoped tests, not commercial certification or general task success.",
   },
 ];
