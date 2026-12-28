@@ -103,7 +103,9 @@ test("homepage hero introduces the site without duplicate branding or CTAs", asy
     "Software, AI, and the occasional strange machine.",
   );
   await expect(page.locator(".hero__eyebrow")).toHaveCount(0);
-  await expect(page.locator(".hero__actions")).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: "See client work" }),
+  ).toHaveAttribute("href", "#client-portfolio");
   await expect(page.locator(".hero__content")).not.toContainText("pricing");
 });
 
@@ -398,3 +400,38 @@ test("website and software work has a direct entry without replacing project sec
     await expect(page.locator(selector)).toHaveCount(1);
   }
 });
+
+for (const width of [390, 1440]) {
+  test(`Featured client is easy to reach at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await page.getByRole("link", { name: "See client work" }).click();
+    await expect(page).toHaveURL(/#client-portfolio$/);
+    const portfolio = page.locator("#client-portfolio");
+    await expect(portfolio).toContainText("Completed client project");
+    await expect(portfolio).toContainText(
+      "online booking and payments are not live yet",
+    );
+    await expect(
+      portfolio.getByRole("link", { name: "Visit NoSquillCuts" }),
+    ).toHaveAttribute("href", "https://nosquillcuts.com/");
+    await portfolio.screenshot({
+      path: `private-previews/Approved client portfolio - ${width}.png`,
+    });
+    await page.goto("/work-with-mpi/");
+    const featured = page.locator(".featured-client");
+    await expect(featured).toContainText("NoSquillCuts");
+    await expect(featured).toContainText(
+      "booking and payments are not live yet",
+    );
+    await expect(
+      featured.getByRole("link", { name: "Visit NoSquillCuts" }),
+    ).toHaveAttribute("href", "https://nosquillcuts.com/");
+    await featured.screenshot({
+      path: `private-previews/Approved work portfolio - ${width}.png`,
+    });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  });
+}

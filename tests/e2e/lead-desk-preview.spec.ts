@@ -16,10 +16,27 @@ for (const width of [320, 390, 1440]) {
         "Website inquiry drafting has been tested privately. Public after-hours intake and voicemail are not live.",
       ),
     ).toBeVisible();
+    const demoLink = page.getByRole("link", {
+      name: "View the private app demonstration",
+    });
+    await expect(demoLink).toBeVisible();
+    await expect(demoLink).toHaveAttribute("href", "#demo");
+    await expect(
+      page.getByText(
+        "Actual app screens with fictional requests, not an interactive product or live trial.",
+      ),
+    ).toBeVisible();
+    await demoLink.click();
+    await expect(page).toHaveURL(/#demo$/);
+    await expect(page.locator("#demo .outcome")).toHaveCount(2);
     const setup = page.getByRole("region", {
       name: "Get your intake details ready.",
     });
     await expect(setup).toBeVisible();
+    const setupDisclosure = setup.locator("details");
+    await expect(setupDisclosure).not.toHaveAttribute("open", "");
+    await setupDisclosure.locator("summary").click();
+    await expect(setupDisclosure).toHaveAttribute("open", "");
     await expect(setup.getByText("Not now", { exact: true })).toBeVisible();
     await expect(
       setup.getByText(
@@ -47,6 +64,10 @@ for (const width of [320, 390, 1440]) {
       name: "The next shift: answer the call.",
     });
     await expect(roadmap).toBeVisible();
+    const roadmapDisclosure = roadmap.locator("details");
+    await expect(roadmapDisclosure).not.toHaveAttribute("open", "");
+    await roadmapDisclosure.locator("summary").click();
+    await expect(roadmapDisclosure).toHaveAttribute("open", "");
     await expect(roadmap.getByText(/^NEXT/)).toHaveCount(2);
     await expect(roadmap.getByText(/^THEN/)).toHaveCount(3);
     await expect(roadmap.getByText(/^LATER/)).toHaveCount(2);
@@ -78,7 +99,9 @@ for (const width of [320, 390, 1440]) {
       name: "7 days free. No card required. Up to 100 leads.",
     });
     await expect(trial).toBeVisible();
-    await expect(trial.getByText("PLANNED TRIAL")).toBeVisible();
+    await expect(
+      trial.getByText("PLANNED TRIAL / Not available yet"),
+    ).toBeVisible();
     await expect(
       trial.getByText(/including imported leads, count toward the 100 total/),
     ).toBeVisible();
@@ -116,7 +139,7 @@ for (const width of [320, 390, 1440]) {
     );
     await expect(
       page.locator(
-        'main a[href^="#"],main a[href*="/demo/"],main a[href*="stripe.com"],main a[download]',
+        'main a[href^="#"]:not([href="#demo"]),main a[href*="/demo/"],main a[href*="stripe.com"],main a[download]',
       ),
     ).toHaveCount(0);
     await expect(page.locator("a.skip-link")).toHaveAttribute(

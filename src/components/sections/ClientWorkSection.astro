@@ -24,6 +24,20 @@ import StatusLabel from "../StatusLabel.astro";
         their current tools don’t do. Tell me what you’re trying to get done. We
         can improve what you already use or build the piece that’s missing.
       </p>
+      <article
+        class="client-portfolio"
+        id="client-portfolio"
+        aria-labelledby="client-project-title"
+      >
+        <StatusLabel label="Completed client project // Actively maintained" />
+        <h3 id="client-project-title">NoSquillCuts</h3>
+        <p>
+          A live Colorado Springs barber portfolio with a distinctive client
+          identity, service information and photography. MPI maintains the
+          website; online booking and payments are not live yet.
+        </p>
+        <a href="https://nosquillcuts.com/">Visit NoSquillCuts</a>
+      </article>
       <div>
         <h3>Business automation</h3>
         <p>
@@ -86,6 +100,16 @@ import StatusLabel from "../StatusLabel.astro";
     font-size: 1.125rem;
   }
 
+  .client-portfolio {
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    background: var(--color-surface);
+  }
+  .client-portfolio h3 {
+    margin-block-start: var(--space-3);
+    font-size: 1.5rem;
+  }
   .client-work__links {
     display: flex;
     flex-wrap: wrap;

@@ -28,11 +28,26 @@ const pytestDefinition =
         capabilities, problems, and engineering decisions that shaped it.
       </p>
     </header>
+    <aside class="latest-update" aria-labelledby="latest-update-title">
+      <p class="latest-update__label">
+        Latest development // Private checkpoint
+      </p>
+      <h3 id="latest-update-title">
+        2.6 daily build. 2.7 private development.
+      </h3>
+      <p>
+        Private Windows installation and upgrade checks passed. Recent work adds
+        scoped repository inspection, status watches and stricter connection
+        permissions. Final integration and physical iPhone qualification are
+        still open; 2.7 is not publicly released.
+      </p>
+      <a href="#v2-7-integrations">Jump to the 2.7 chapter</a>
+    </aside>
     <ol class="timeline-list">
       {
         lunaHistory.map((record, index) => {
           return (
-            <li class="timeline-chapter">
+            <li class="timeline-chapter" id={record.id}>
               <span class="timeline-chapter__node" aria-hidden="true" />
               <button
                 class="timeline-chapter__control"
@@ -248,6 +263,38 @@ const pytestDefinition =
   .development__metric-note {
     margin-block-start: var(--space-5);
     color: var(--color-text-muted);
+  }
+  .latest-update {
+    margin-block-start: var(--space-6);
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-inline-start: 3px solid var(--color-accent-highlight);
+    border-radius: var(--radius-medium);
+    background: var(--color-surface);
+  }
+  .latest-update__label {
+    color: var(--color-accent-highlight);
+    font-family: var(--font-technical);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .latest-update h3 {
+    margin-block-start: var(--space-2);
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+  }
+  .latest-update p:not(.latest-update__label) {
+    margin-block-start: var(--space-2);
+    color: var(--color-text-muted);
+    max-width: 54rem;
+  }
+  .latest-update a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-block-start: var(--space-2);
+    color: var(--color-text-primary);
+    text-underline-offset: 0.2em;
   }
   .timeline-list {
     position: relative;

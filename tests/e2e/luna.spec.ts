@@ -343,9 +343,13 @@ for (const width of [390, 1440]) {
         await expect(panel).toContainText("564 interface checks");
         await expect(panel).toContainText("matched byte for byte");
         await expect(panel).toContainText("fictional TLS provider");
-        await expect(panel).toContainText("Version 2.6 remains the daily build");
+        await expect(panel).toContainText(
+          "Version 2.6 remains the daily build",
+        );
         await expect(panel).toContainText("No public release");
-        await expect(panel).toContainText("v2.8 media work remains design-only");
+        await expect(panel).toContainText(
+          "v2.8 media work remains design-only",
+        );
       }
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
@@ -361,5 +365,35 @@ for (const width of [390, 1440]) {
     await expect(client).toContainText(
       "Online booking and payments are not live yet",
     );
+  });
+}
+
+for (const width of [390, 1440]) {
+  test(`Latest LUNA update links to the existing chapter at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/luna/");
+    await page
+      .getByRole("link", { name: "Read the latest development update" })
+      .click();
+    const update = page.locator(".latest-update");
+    await expect(update).toContainText(
+      "2.6 daily build. 2.7 private development.",
+    );
+    await expect(update).toContainText("2.7 is not publicly released");
+    await update.screenshot({
+      path: `private-previews/Approved LUNA latest - ${width}.png`,
+    });
+    await update.getByRole("link", { name: "Jump to the 2.7 chapter" }).click();
+    await expect(page).toHaveURL(/#v2-7-integrations$/);
+    await expect(page.locator("[data-version-panel]:visible")).toHaveCount(0);
+    const control = page.locator("#v2-7-integrations button");
+    await control.click();
+    await expect(control).toHaveAttribute("aria-expanded", "true");
+    await expect(
+      page.locator("#v2-7-integrations [data-version-panel]"),
+    ).toBeVisible();
+    await expect(page.locator("[data-version-panel]:visible")).toHaveCount(1);
   });
 }

@@ -23,6 +23,23 @@ const email = "nathanyel.majors@majorproblemindustries.com";
           North Texas. You’ll work directly with me.
         </p>
         <a class="button" href="#inquire">Tell me what you need</a>
+        <aside
+          class="service-focus featured-client"
+          aria-labelledby="featured-client-title"
+        >
+          <StatusLabel
+            label="Completed client project // Actively maintained"
+          />
+          <h2 id="featured-client-title">NoSquillCuts</h2>
+          <p>
+            A live Colorado Springs barber portfolio designed around the
+            client's own brand, services and photography. MPI maintains the
+            site; booking and payments are not live yet.
+          </p>
+          <a class="button" href="https://nosquillcuts.com/"
+            >Visit NoSquillCuts</a
+          >
+        </aside>
       </section>
 
       <section
@@ -400,6 +417,9 @@ const email = "nathanyel.majors@majorproblemindustries.com";
     gap: var(--space-2) var(--space-6);
     border-block-start: 1px solid var(--color-border);
     padding-block: var(--space-4);
+  }
+  .featured-client {
+    max-width: 42rem;
   }
   .work-example {
     margin-block: var(--space-5);

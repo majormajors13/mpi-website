@@ -14,7 +14,10 @@ import StatusLabel from "../StatusLabel.astro";
         websites and custom tools for clients, and I still make room for
         ambitious experiments and the ideas I can’t leave alone.
       </p>
-      <a class="hero__action" href="/work-with-mpi/">Work with MPI</a>
+      <div class="hero__links">
+        <a class="hero__action" href="/work-with-mpi/">Work with MPI</a>
+        <a class="hero__portfolio" href="#client-portfolio">See client work</a>
+      </div>
     </div>
 
     <div class="hero__visual">
@@ -123,12 +126,25 @@ import StatusLabel from "../StatusLabel.astro";
     font-size: clamp(1rem, 2vw, 1.125rem);
   }
 
+  .hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-block-start: var(--space-5);
+  }
+  .hero__portfolio {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-text-primary);
+    text-underline-offset: 0.2em;
+  }
   .hero__action {
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
     justify-content: center;
-    margin-block-start: var(--space-5);
     padding-inline: var(--space-5);
     border: 1px solid var(--color-accent-highlight);
     border-radius: 999px;

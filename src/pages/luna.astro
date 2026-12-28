@@ -33,6 +33,9 @@ const description =
             with scoped computer and repository access being tested. LUNA remains
             an internal MPI project and is not available to download.
           </p>
+          <a class="luna-hero__latest" href="#latest-update-title"
+            >Read the latest development update</a
+          >
           <ul class="status-list" aria-label="LUNA project status">
             <li>Active development</li><li>Proprietary / closed source</li><li>
               Independently built
@@ -182,6 +185,14 @@ const description =
     margin-block-start: var(--space-5);
     color: var(--color-text-muted);
     font-size: 1.0625rem;
+  }
+  .luna-hero__latest {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-block-start: var(--space-2);
+    color: var(--color-text-primary);
+    text-underline-offset: 0.2em;
   }
   .status-list {
     display: flex;
