@@ -5,7 +5,12 @@ const description =
   "The requested page could not be found at Major Problem Industries.";
 ---
 
-<BaseLayout title="Page not found" description={description}>
+<BaseLayout
+  title="Page not found"
+  description={description}
+  canonical="/404.html"
+  noindex
+>
   <main id="main-content" class="not-found" tabindex="-1">
     <div class="not-found__panel">
       <p class="not-found__status">ERROR // 404</p>

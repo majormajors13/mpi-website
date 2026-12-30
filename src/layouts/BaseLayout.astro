@@ -6,6 +6,7 @@ interface Props {
   title?: string;
   description?: string;
   canonical?: URL | string;
+  noindex?: boolean;
 }
 
 const siteName = "Major Problem Industries";
@@ -13,15 +14,45 @@ const {
   title = siteName,
   description = "An independent workshop for software, AI, and experimental builds.",
   canonical,
+  noindex = false,
 } = Astro.props;
 
 const pageTitle = title === siteName ? title : `${title} | ${siteName}`;
-const canonicalUrl = canonical
-  ? canonical instanceof URL
-    ? canonical
-    : new URL(canonical, Astro.site)
-  : new URL(Astro.url.pathname, Astro.site);
+// Cloudflare serves slash-terminated canonical page URLs; do not carry
+// tracking parameters or fragments into canonical metadata.
+const canonicalUrl = new URL(canonical ?? Astro.url.pathname, Astro.site);
+if (
+  !canonicalUrl.pathname.endsWith("/") &&
+  !canonicalUrl.pathname.endsWith(".html")
+)
+  canonicalUrl.pathname += "/";
+canonicalUrl.search = "";
+canonicalUrl.hash = "";
 const socialImageUrl = new URL("/social-preview.png", Astro.site);
+const isHomepage = Astro.url.pathname === "/";
+const homepageIdentity = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://majorproblemindustries.com/#organization",
+      name: "Major Problem Industries",
+      alternateName: "MPI",
+      url: "https://majorproblemindustries.com/",
+      email: "nathanyel.majors@majorproblemindustries.com",
+      description:
+        "An independent software studio offering remote-first small business website design, website fixes and business automation, based in North Texas.",
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://majorproblemindustries.com/#website",
+      name: "Major Problem Industries",
+      alternateName: "MPI",
+      url: "https://majorproblemindustries.com/",
+      publisher: { "@id": "https://majorproblemindustries.com/#organization" },
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -33,6 +64,7 @@ const socialImageUrl = new URL("/social-preview.png", Astro.site);
     <meta name="description" content={description} />
     <meta name="theme-color" content="#08070b" />
     <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href={favicon.src} type="image/png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteName} />
@@ -51,6 +83,15 @@ const socialImageUrl = new URL("/social-preview.png", Astro.site);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl} />
     <title>{pageTitle}</title>
+    {
+      isHomepage && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(homepageIdentity)}
+        />
+      )
+    }
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>

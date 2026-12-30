@@ -6,13 +6,13 @@ test("homepage LUNA links remain connected", async ({ page }) => {
 
   await expect(page.locator("#luna")).toHaveCount(1);
   await page.locator(".luna__cta").click();
-  await expect(page).toHaveURL(/\/luna$/);
+  await expect(page).toHaveURL(/\/luna\/$/);
 });
 
 test("LUNA showcase has its identity and a working home link", async ({
   page,
 }) => {
-  await page.goto("/luna");
+  await page.goto("/luna/");
 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("LUNA");
   await expect(page.locator("h1")).toHaveCount(1);
@@ -47,7 +47,7 @@ for (const viewport of [
     page,
   }) => {
     await page.setViewportSize(viewport);
-    await page.goto("/luna");
+    await page.goto("/luna/");
 
     const dimensions = await page.evaluate(() => ({
       clientWidth: document.documentElement.clientWidth,
@@ -58,7 +58,7 @@ for (const viewport of [
 }
 
 test("LUNA timeline loads with every chapter collapsed", async ({ page }) => {
-  await page.goto("/luna");
+  await page.goto("/luna/");
   const controls = page.locator("[data-version-toggle]");
   await expect(controls).toHaveCount(14);
   expect(
@@ -74,7 +74,7 @@ test("LUNA timeline loads with every chapter collapsed", async ({ page }) => {
 test("LUNA chapters expand, collapse, and remain independently open", async ({
   page,
 }) => {
-  await page.goto("/luna");
+  await page.goto("/luna/");
   const first = page.getByRole("button", { name: /v0\.1/ });
   const v2 = page.getByRole("button", { name: /v2\.0/ });
   await first.click();
@@ -93,7 +93,7 @@ test("LUNA chapters expand, collapse, and remain independently open", async ({
 test("LUNA publishes audited checkpoint metrics from the authoritative history", async ({
   page,
 }) => {
-  await page.goto("/luna");
+  await page.goto("/luna/");
   const expected = [
     ["foundation", "6,009", "865", "Unavailable"],
     ["stable-core", "18,818", "3,923", "Unavailable"],
@@ -139,7 +139,7 @@ test("LUNA publishes audited checkpoint metrics from the authoritative history",
 test("LUNA assigns capabilities to their audited introduction eras", async ({
   page,
 }) => {
-  await page.goto("/luna");
+  await page.goto("/luna/");
   await page.locator('[data-version-toggle="knowledge-era"]').click();
   await page.locator('[data-version-toggle="governed-business"]').click();
   await page.locator('[data-version-toggle="v2-closure"]').click();
@@ -181,7 +181,7 @@ for (const viewport of [
     page,
   }) => {
     await page.setViewportSize(viewport);
-    await page.goto("/luna");
+    await page.goto("/luna/");
     await page.locator('[data-version-toggle="v2-closure"]').click();
 
     const metrics = page.locator(
@@ -222,7 +222,7 @@ for (const viewport of [
 test("LUNA removes the obsolete architecture artifact without an empty shell", async ({
   page,
 }) => {
-  await page.goto("/luna");
+  await page.goto("/luna/");
   await page.locator('[data-version-toggle="v2-closure"]').click();
   const main = page.locator("main");
   await expect(main).not.toContainText("Local system overview");
@@ -235,7 +235,7 @@ test("LUNA removes the obsolete architecture artifact without an empty shell", a
 });
 
 test("LUNA timeline has no non-image placeholder copy", async ({ page }) => {
-  await page.goto("/luna");
+  await page.goto("/luna/");
   await expect(page.locator("main")).not.toContainText(
     /status pending|copy coming soon|evidence goes here|reserved for a real|capture pending|future scan/i,
   );
@@ -243,7 +243,7 @@ test("LUNA timeline has no non-image placeholder copy", async ({ page }) => {
 
 test("LUNA showcase reflows at 200% text size", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/luna");
+  await page.goto("/luna/");
   await page.locator('[data-version-toggle="v2-closure"]').click();
   await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
 
@@ -260,7 +260,7 @@ test("LUNA showcase reflows at 200% text size", async ({ page }) => {
 test("LUNA showcase has no serious or critical axe violations", async ({
   page,
 }) => {
-  await page.goto("/luna");
+  await page.goto("/luna/");
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
     .analyze();
@@ -276,7 +276,7 @@ for (const width of [390, 1440]) {
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/luna");
+    await page.goto("/luna/");
     const control = page.locator('[data-version-toggle="v2-1-windows"]');
     const panel = page.locator('[data-version-panel="v2-1-windows"]');
     await expect(control).toContainText("Complete for private Windows use");
@@ -301,7 +301,7 @@ for (const width of [390, 1440]) {
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/luna");
+    await page.goto("/luna/");
     const records = [
       ["v2-3-context", "132,529", "78,171", "Complete for private Windows use"],
       ["v2-4-coding", "142,723", "82,901", "Complete for private Windows use"],

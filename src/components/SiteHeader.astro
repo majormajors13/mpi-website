@@ -4,10 +4,10 @@ import mpiLogo from "../assets/logos/mpi-logo.jpg";
 
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Work", href: "/work-with-mpi" },
-  { label: "LUNA", href: "/luna" },
+  { label: "Work", href: "/work-with-mpi/" },
+  { label: "LUNA", href: "/luna/" },
 ];
-const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const currentPath = Astro.url.pathname.replace(/\/$/, "") + "/";
 ---
 
 <header class="site-header">

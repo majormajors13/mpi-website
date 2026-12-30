@@ -117,12 +117,12 @@ test("workshop board exposes real projects without dead bench states", async ({
   await expect(board.getByRole("link")).toHaveCount(5);
   await expect(
     board.getByRole("link", { name: /Luna Lead Desk/ }),
-  ).toHaveAttribute("href", "/lead-desk");
+  ).toHaveAttribute("href", "/lead-desk/");
   await expect(board.getByText("Bench available")).toHaveCount(0);
   const luna = board.getByRole("link", { name: /^LUNA Persistent/ });
   await luna.focus();
   await expect(luna).toBeFocused();
-  await expect(luna).toHaveAttribute("href", "/luna");
+  await expect(luna).toHaveAttribute("href", "/luna/");
 });
 
 test("homepage introduces LUNA positively and keeps its project framing", async ({
@@ -161,7 +161,7 @@ test("top navigation opens dedicated pages and stays on one row on mobile", asyn
     await links.evaluateAll((nodes) =>
       nodes.map((node) => node.getAttribute("href")),
     ),
-  ).toEqual(["/", "/work-with-mpi", "/luna"]);
+  ).toEqual(["/", "/work-with-mpi/", "/luna/"]);
   expect(
     new Set(
       await links.evaluateAll((nodes) =>
@@ -187,7 +187,7 @@ test("top navigation opens dedicated pages and stays on one row on mobile", asyn
 
 test("sticky header leaves the inquiry target visible", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/work-with-mpi");
+  await page.goto("/work-with-mpi/");
   await page.getByRole("link", { name: "Tell me what you need" }).click();
   const header = await page.locator(".site-header").boundingBox();
   const target = await page.locator("#inquire").boundingBox();
@@ -210,8 +210,8 @@ test("keyboard focus follows the visual navigation order", async ({ page }) => {
     ".skip-link",
     ".site-brand",
     'nav a[href="/"]',
-    'nav a[href="/work-with-mpi"]',
-    'nav a[href="/luna"]',
+    'nav a[href="/work-with-mpi/"]',
+    'nav a[href="/luna/"]',
   ];
 
   for (const selector of expectedFocusOrder) {
@@ -321,14 +321,16 @@ test("publishes production metadata and crawler assets", async ({
 }) => {
   await page.goto("/");
 
-  await expect(page).toHaveTitle("Major Problem Industries");
+  await expect(page).toHaveTitle(
+    "Small Business Websites & Automation | Major Problem Industries",
+  );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
     "https://majorproblemindustries.com/",
   );
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
     "content",
-    "Major Problem Industries",
+    "Small Business Websites & Automation | Major Problem Industries",
   );
   await expect(page.locator('meta[property="og:description"]')).toHaveAttribute(
     "content",
@@ -381,10 +383,10 @@ test("website and software work has a direct entry without replacing project sec
   ).toBeVisible();
   await expect(
     work.getByRole("link", { name: "Explore services" }),
-  ).toHaveAttribute("href", "/work-with-mpi");
+  ).toHaveAttribute("href", "/work-with-mpi/");
   await expect(
     work.getByRole("link", { name: "Start an inquiry" }),
-  ).toHaveAttribute("href", "/work-with-mpi#inquire");
+  ).toHaveAttribute("href", "/work-with-mpi/#inquire");
   const sectionIds = await page
     .locator("main section[id]")
     .evaluateAll((sections) => sections.map((section) => section.id));
