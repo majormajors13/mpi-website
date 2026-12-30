@@ -2,12 +2,20 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "mpi-website",
   "compatibility_date": "2026-08-28",
-  "main": "./src/worker/project-inquiry.mjs",
+  "main": "./src/worker/inquiry-receipt-bridge.mjs",
   "vars": {
     "MPI_INQUIRY_FROM": "website@notify.majorproblemindustries.com",
     "MPI_INQUIRY_TO": "nathanyel.majors@majorproblemindustries.com",
     "MPI_INQUIRY_ENABLED": "true",
+    "MPI_RECEIPT_ENABLED": "false",
   },
+  "services": [
+    {
+      "binding": "MPI_RECEIPT",
+      "service": "mpi-owner-alerts",
+      "entrypoint": "InquiryReceipt",
+    },
+  ],
   "send_email": [
     {
       "name": "MPI_EMAIL",

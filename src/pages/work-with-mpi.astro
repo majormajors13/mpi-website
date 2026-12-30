@@ -294,6 +294,8 @@ const email = "nathanyel.majors@majorproblemindustries.com";
     const endpoint = "/api/project-inquiry";
     let direct = false;
     let busy = false;
+    let inquiryId = crypto.randomUUID();
+    let previousBody: string | null = null;
     const values = () => Object.fromEntries(new FormData(form));
     const openDraft = () => {
       const data = values();
@@ -323,11 +325,14 @@ const email = "nathanyel.majors@majorproblemindustries.com";
       status.textContent = "Sending your inquiry…";
       fallback.hidden = true;
       try {
+        const body = JSON.stringify(values());
+        if (previousBody !== null && previousBody !== body) inquiryId = crypto.randomUUID();
+        previousBody = body;
         const response = await fetch(endpoint, {
           method: "POST",
           credentials: "same-origin",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(values()),
+          headers: { "Content-Type": "application/json", "X-MPI-Inquiry-Id": inquiryId },
+          body,
         });
         const result = await response.json();
         if (!response.ok || result.accepted !== true) {
@@ -343,6 +348,8 @@ const email = "nathanyel.majors@majorproblemindustries.com";
         status.textContent =
           "Inquiry sent. I’ll reply to the email address you entered.";
         form.reset();
+        inquiryId = crypto.randomUUID();
+        previousBody = null;
       } catch {
         status.textContent =
           "I couldn’t confirm that your inquiry was sent. Your details are still here.";
