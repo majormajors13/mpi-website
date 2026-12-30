@@ -7,7 +7,7 @@
     "MPI_INQUIRY_FROM": "website@notify.majorproblemindustries.com",
     "MPI_INQUIRY_TO": "nathanyel.majors@majorproblemindustries.com",
     "MPI_INQUIRY_ENABLED": "true",
-    "MPI_RECEIPT_ENABLED": "false",
+    "MPI_RECEIPT_ENABLED": "true",
   },
   "services": [
     {
