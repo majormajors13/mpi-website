@@ -462,13 +462,13 @@ export const lunaHistory: LunaHistoryRecord[] = [
     id: "v2-7-integrations",
     label: "v2.7",
     eraTitle: "Secure Computer & Repository Integrations",
-    status: "In private development",
+    status: "Tested-private scope accepted",
     problem:
       "Enable useful external resource access without granting an assistant unrestricted computer or account authority.",
     change:
       "Private development extends project-bound file and repository inspection with exact GitHub reads, bounded status watches, connection controls, approvals, revocation and restore safety.",
     result:
-      "A private Windows candidate passed clean installation and upgrade checks with 1,183 backend tests, 420 subtests and 556 interface checks. A later source checkpoint passed 14 focused repository-watch tests and 564 interface checks; it is not yet packaged. Version 2.6 remains the daily build. Broader live integrations, combined package qualification and physical iPhone acceptance are still open. No public release; v2.8 media work remains design-only.",
+      "The owner accepted the tested-private 2.7 Windows milestone after isolated clean installation and upgrade checks passed. The combined source passed 1,431 backend tests, 420 subtests and 572 interface checks with no failures. The daily build remains 2.6. Remaining live integration and physical-device qualification were moved to 2.7.1, which is still in development. This is not production-ready or publicly released.",
     learned:
       "A connector is only as trustworthy as its verified scope, readback and ability to deny an unsafe action. Passing tests is not proof of general autonomy.",
     deliveredScope: [
@@ -477,7 +477,7 @@ export const lunaHistory: LunaHistoryRecord[] = [
       "Bounded public repository status watch verified on fictional metadata through desktop and mobile-sized Chromium; no live polling claimed",
     ],
     deviation:
-      "Version 2.6 remains the daily build. Broader live integrations, safe write and recovery paths, final combined package qualification and physical iPhone acceptance remain open. No public release; v2.8 media work remains design-only.",
+      "The tested-private scope is closed, not production-ready. Broader live integrations, protected worker and browser qualification, real-device iPhone acceptance and a daily upgrade decision remain open in 2.7.1. Media work for 2.8 remains design-only.",
     developmentIssues: [
       "Changed resources and stale permission grants could violate scope",
       "A read-only Lead Desk transport needed to reject write requests even with a valid fictional write grant",
@@ -492,6 +492,6 @@ export const lunaHistory: LunaHistoryRecord[] = [
       pytestCollected: null,
     },
     metricsNote:
-      "No stable LOC or full collection count yet. In addition to the packaged and source checks above, 40 neighboring and 22 focused Lead Desk regressions passed (20 overlap); fictional provider readback stayed unchanged. These are scoped tests, not commercial certification or general task success.",
+      "No stable LOC or full collection count is reported. These are verified results for the accepted private checkpoint, including installed clean and upgrade checks, not commercial certification, physical iPhone acceptance or general task success.",
   },
 ];

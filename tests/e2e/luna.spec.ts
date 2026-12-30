@@ -379,9 +379,10 @@ for (const width of [390, 1440]) {
       .click();
     const update = page.locator(".latest-update");
     await expect(update).toContainText(
-      "2.6 daily build. 2.7 private development.",
+      "2.6 daily build. 2.7 tested-private milestone.",
     );
     await expect(update).toContainText("2.7 is not publicly released");
+    await expect(update).toContainText("continue in 2.7.1");
     await update.screenshot({
       path: `private-previews/Approved LUNA latest - ${width}.png`,
     });
@@ -395,5 +396,11 @@ for (const width of [390, 1440]) {
       page.locator("#v2-7-integrations [data-version-panel]"),
     ).toBeVisible();
     await expect(page.locator("[data-version-panel]:visible")).toHaveCount(1);
+    await expect(
+      page.locator("#v2-7-integrations [data-version-panel]"),
+    ).toContainText("1,431 backend tests");
+    await expect(
+      page.locator("#v2-7-integrations [data-version-panel]"),
+    ).toContainText("not production-ready");
   });
 }
