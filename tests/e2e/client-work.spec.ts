@@ -171,7 +171,30 @@ test("founding-client launch offer stays consistent across desktop and mobile", 
       page.getByRole("heading", { name: /First 10 founding clients/ }),
     ).toBeVisible();
     await expect(
-      page.getByText("Basic SEO and one revision", { exact: true }),
+      page.getByText(
+        "Basic SEO: page title, description, and clear page structure",
+        { exact: true },
+      ),
+    ).toBeVisible();
+    await expect(
+      page.getByText("Included in your $250 build", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByText("Not included in the $250", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByText("One revision after you review the design", {
+        exact: true,
+      }),
+    ).toBeVisible();
+    await expect(
+      page.getByText(
+        "Domain registration, hosting, or third-party service fees",
+        { exact: true },
+      ),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Is the $250 a monthly charge?" }),
     ).toBeVisible();
     await expect(
       page.getByRole("heading", { name: /Custom one-page website/ }),
@@ -187,6 +210,12 @@ test("founding-client launch offer stays consistent across desktop and mobile", 
     );
     await expect(
       page.getByRole("heading", { name: /First 10 founding clients/ }),
+    ).toBeVisible();
+    await expect(
+      page.getByText("Included in your $250 build", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByText("Not included in the $250", { exact: true }),
     ).toBeVisible();
     await expect(
       page.getByRole("heading", { name: "The $250 Website Fix" }),

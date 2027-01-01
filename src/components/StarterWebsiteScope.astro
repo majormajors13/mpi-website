@@ -1,0 +1,83 @@
+<div class="starter-scope">
+  <div class="starter-scope__group starter-scope__included">
+    <p class="starter-scope__label">Included in your $250 build</p>
+    <ul>
+      <li>One custom, mobile-friendly page for your business</li>
+      <li>Your services, business details, and supplied photos and branding</li>
+      <li>One contact or booking link, or a simple inquiry flow</li>
+      <li>Basic SEO: page title, description, and clear page structure</li>
+      <li>One revision after you review the design</li>
+      <li>Mobile and desktop checks before handoff</li>
+    </ul>
+  </div>
+  <div class="starter-scope__group">
+    <p class="starter-scope__label">Not included in the $250</p>
+    <ul>
+      <li>Domain registration, hosting, or third-party service fees</li>
+      <li>Professional photography, logo design, or writing your content</li>
+      <li>
+        Extra pages, complex booking, online stores, or custom integrations
+      </li>
+      <li>Ongoing maintenance or future changes</li>
+    </ul>
+  </div>
+</div>
+<p class="starter-scope__note">
+  You provide the text, photos, and brand assets. Any extra work is separately
+  scoped and quoted before you decide to proceed.
+</p>
+
+<style>
+  .starter-scope {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+    margin-block: 1.25rem;
+  }
+  .starter-scope__group {
+    border: 1px solid var(--color-border);
+    padding: 1rem;
+    border-radius: var(--radius-small);
+    background: var(--color-surface);
+    min-width: 0;
+  }
+  .starter-scope__included {
+    border-color: var(--color-accent-highlight);
+  }
+  .starter-scope__label {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-block: 0 0.75rem;
+  }
+  .starter-scope ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .starter-scope li {
+    position: relative;
+    padding-inline-start: 1.35rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+  .starter-scope li + li {
+    margin-block-start: 0.55rem;
+  }
+  .starter-scope li::before {
+    content: "–";
+    position: absolute;
+    inset-inline-start: 0;
+    color: var(--color-text-muted);
+  }
+  .starter-scope__included li::before {
+    content: "✓";
+    font-weight: 700;
+    color: var(--color-accent-highlight);
+  }
+  .starter-scope__note {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+  }
+</style>

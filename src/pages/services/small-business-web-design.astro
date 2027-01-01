@@ -1,5 +1,6 @@
 ---
 import ServiceLayout from "../../layouts/ServiceLayout.astro";
+import StarterWebsiteScope from "../../components/StarterWebsiteScope.astro";
 ---
 
 <ServiceLayout
@@ -14,21 +15,17 @@ import ServiceLayout from "../../layouts/ServiceLayout.astro";
   <section aria-labelledby="options">
     <h2 id="options">Choose the right starting point.</h2>
     <div class="service-grid">
-      <article class="service-card">
+      <article class="service-card founding-package">
         <h3>First 10 founding clients - $250 total build</h3>
         <p>
-          A professional, responsive single-page site. Introduce your business,
-          show your services, and give visitors one clear way to contact or book
-          with you. You supply the text, images, and brand assets. Domain and
-          hosting costs are separate.
+          <strong>One-time build price.</strong> A simple, professional site that
+          introduces your business and gives customers a clear way to reach you.
         </p>
-        <ul>
-          <li>One mobile-friendly page with brand and service details</li>
-          <li>One contact or booking link or inquiry flow</li>
-          <li>Basic SEO and one revision</li>
-          <li>Free private mockup before deciding whether to proceed</li>
-        </ul>
-        <p>Availability, final scope and timing are confirmed by email.</p>
+        <StarterWebsiteScope />
+        <p>
+          See a free private mockup before deciding. Availability, final scope
+          and timing are confirmed by email.
+        </p>
         <a class="service-action" href="/work-with-mpi/?project=starter#inquire"
           >Ask about the $250 starter</a
         >
@@ -113,6 +110,23 @@ import ServiceLayout from "../../layouts/ServiceLayout.astro";
       </p>
     </div>
     <div>
+      <h3>Is the $250 a monthly charge?</h3>
+      <p>
+        No. It is a one-time build price for the first ten qualifying starter
+        websites, not a subscription. Domain, hosting and any optional
+        third-party fees are separate. Extra features need a separate quote; you
+        can review those costs before agreeing.
+      </p>
+    </div>
+    <div>
+      <h3>What happens when the ten founding-client spots are filled?</h3>
+      <p>
+        The launch offer ends. Standard custom one-page websites start at $850.
+        If you are interested, ask about availability before making any
+        commitment.
+      </p>
+    </div>
+    <div>
       <h3>Will my website rank first on Google?</h3><p>
         No one can guarantee search positions. Clear crawlable pages, accurate
         business information, and useful content help search engines understand
@@ -121,3 +135,9 @@ import ServiceLayout from "../../layouts/ServiceLayout.astro";
     </div>
   </section>
 </ServiceLayout>
+<style>
+  .founding-package {
+    grid-column: 1 / -1;
+    border-color: var(--color-accent-highlight);
+  }
+</style>
