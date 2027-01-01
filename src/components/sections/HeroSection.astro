@@ -16,6 +16,16 @@ import StatusLabel from "../StatusLabel.astro";
         North Texas and still make room for ambitious experiments and the ideas
         I can’t leave alone.
       </p>
+      <aside class="hero__launch" aria-label="Founding-client launch offer">
+        <strong>First 10 founding clients: $250 starter website build.</strong>
+        <p>
+          A professional one-page website with supplied content, one revision,
+          and a free private mockup. Domain and hosting are separate.
+        </p>
+        <a href="/services/small-business-web-design/#options"
+          >See the launch offer</a
+        >
+      </aside>
       <div class="hero__links">
         <a class="hero__action" href="/work-with-mpi/">Work with MPI</a>
         <a class="hero__portfolio" href="/services/small-business-web-design/"
@@ -129,6 +139,27 @@ import StatusLabel from "../StatusLabel.astro";
     margin-block-start: var(--space-5);
     color: var(--color-text-muted);
     font-size: clamp(1rem, 2vw, 1.125rem);
+  }
+
+  .hero__launch {
+    margin-block-start: var(--space-5);
+    padding: var(--space-4);
+    border: 1px solid var(--color-accent-highlight);
+    border-radius: var(--radius-large);
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+  }
+
+  .hero__launch p {
+    margin-block: var(--space-2);
+    color: var(--color-text-muted);
+  }
+
+  .hero__launch a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-text-primary);
   }
 
   .hero__links {

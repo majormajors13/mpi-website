@@ -34,6 +34,30 @@ const email = "nathanyel.majors@majorproblemindustries.com";
           Inquiries are non-binding; no payment or purchase is requested here.
         </p>
         <aside
+          class="service-focus launch-offer"
+          aria-labelledby="launch-title"
+        >
+          <StatusLabel label="Founding-client launch offer" />
+          <h2 id="launch-title">
+            First 10 founding clients: $250 website build
+          </h2>
+          <p>
+            A professional, responsive single page for your business, with brand
+            and service information, one contact or booking link or inquiry
+            flow, basic SEO, and one revision. You supply the text, images, and
+            brand assets; domain and hosting are separate.
+          </p>
+          <p>
+            Request a free private mockup before deciding. Availability, scope
+            and timing are confirmed by email. Larger projects start at $850.
+          </p>
+          <a
+            class="button"
+            href="?project=starter#inquire"
+            data-inquiry-topic="Starter website">Ask about the launch offer</a
+          >
+        </aside>
+        <aside
           class="service-focus featured-client"
           aria-labelledby="featured-client-title"
         >
@@ -93,10 +117,14 @@ const email = "nathanyel.majors@majorproblemindustries.com";
           <StatusLabel label="New websites" />
           <h2 id="starter-website-title">One-page websites from $850</h2>
           <p>
-            <strong>Limited starter offer: $250 total build.</strong> A straightforward
-            one-page website for local small businesses with supplied content; domain
-            and hosting are separate. More tailored one-page projects remain from
-            $850.
+            <strong
+              >Founding-client launch offer: $250 total build for the first 10
+              clients.</strong
+            >
+            A straightforward, responsive one-page website for local small businesses
+            with supplied content, brand and service information, one contact or booking
+            link or inquiry flow, basic SEO, and one revision. Domain and hosting
+            are separate. More tailored one-page projects remain from $850.
           </p>
           <p>
             Need a first website or a better home for your business than a
@@ -483,6 +511,10 @@ const email = "nathanyel.majors@majorproblemindustries.com";
     border-block-start: 1px solid var(--color-border);
     padding-block: var(--space-4);
   }
+  .launch-offer {
+    border-color: var(--color-accent-highlight);
+  }
+
   .featured-client {
     max-width: 42rem;
   }

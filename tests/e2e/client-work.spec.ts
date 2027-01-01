@@ -156,3 +156,43 @@ test("new service and client-case pages pass mobile axe checks", async ({
     ).toEqual([]);
   }
 });
+
+test("founding-client launch offer stays consistent across desktop and mobile", async ({
+  page,
+}) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await expect(page.locator(".hero__launch")).toContainText(
+      "First 10 founding clients",
+    );
+    await page.getByRole("link", { name: "See the launch offer" }).click();
+    await expect(
+      page.getByRole("heading", { name: /First 10 founding clients/ }),
+    ).toBeVisible();
+    await expect(
+      page.getByText("Basic SEO and one revision", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /Custom one-page website/ }),
+    ).toBeVisible();
+    expect(
+      await page.locator("html").evaluate((html) => html.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    await page
+      .getByRole("link", { name: "Ask about the $250 starter" })
+      .click();
+    await expect(page.getByLabel("What kind of project?")).toHaveValue(
+      "Starter website",
+    );
+    await expect(
+      page.getByRole("heading", { name: /First 10 founding clients/ }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "The $250 Website Fix" }),
+    ).toBeVisible();
+    expect(
+      await page.locator("html").evaluate((html) => html.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  }
+});
