@@ -118,11 +118,14 @@ test("MPI website case study shows the real refresh and preserves live proof", a
   }
 });
 
-test("Motionless Moments placeholder retains reserved screenshot space", async ({
+test("Motionless Moments clearly identifies unfinished work without a placeholder", async ({
   page,
 }) => {
   await page.goto("/projects/motionless-moments/");
-  await expect(page.locator(".capture")).toBeVisible();
+  await expect(page.locator(".capture")).toHaveCount(0);
+  await expect(
+    page.getByText("Not a completed client website", { exact: false }),
+  ).toBeVisible();
 });
 
 for (const viewport of [

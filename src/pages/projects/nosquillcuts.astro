@@ -5,12 +5,24 @@ import ServiceLayout from "../../layouts/ServiceLayout.astro";
 <ServiceLayout
   title="NoSquillCuts Barber Website Case Study"
   description="A real website portfolio case study for NoSquillCuts in Colorado Springs: branded barbering services, photography, and clear contact information."
-  heading="NoSquillCuts: a home for a distinctive barber brand."
+  heading="NoSquillCuts: a barber portfolio built around real work."
   lead="A live portfolio for an independent Colorado Springs barber. The design lets customers explore the work, learn about the services, and find the appropriate way to contact the business."
   label="Completed client website // Portfolio"
   inquiry="/work-with-mpi/?project=starter#inquire"
   action="Request a free private mockup"
 >
+  <figure class="client-capture">
+    <img
+      src="/nosquillcuts-site-capture.png"
+      alt="NoSquillCuts desktop homepage with its warm palette, serif heading and real barber photography"
+      width="1200"
+      height="800"
+    />
+    <figcaption>
+      Screenshot of the public portfolio’s deployed design, captured from the
+      actual published site files. Photography by Motionless Moments.
+    </figcaption>
+  </figure>
   <section aria-labelledby="scope">
     <h2 id="scope">What the website does.</h2>
     <div class="service-grid">
@@ -54,3 +66,21 @@ import ServiceLayout from "../../layouts/ServiceLayout.astro";
     </p>
   </section>
 </ServiceLayout>
+<style>
+  .client-capture {
+    margin: 0 0 2rem;
+    max-width: 60rem;
+  }
+  .client-capture img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+  }
+  .client-capture figcaption {
+    margin-top: 0.75rem;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
+</style>

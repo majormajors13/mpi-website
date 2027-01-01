@@ -100,9 +100,10 @@ test("homepage hero introduces the site without duplicate branding or CTAs", asy
     "Major Problem Industries",
   );
   await expect(page.locator("#hero-title")).toHaveText(
-    "Software, AI, and the occasional strange machine.",
+    "Websites and tools for small businesses.",
   );
-  await expect(page.locator(".hero__eyebrow")).toHaveCount(0);
+  await expect(page.locator(".hero__eyebrow")).toHaveCount(1);
+  await expect(page.locator(".hero__eyebrow")).toContainText("North Texas");
   await expect(
     page.getByRole("link", { name: "See client work" }),
   ).toHaveAttribute("href", "#client-portfolio");
@@ -375,7 +376,7 @@ test("website and software work has a direct entry without replacing project sec
 }) => {
   await page.goto("/");
   await expect(page.locator(".hero__summary")).toContainText(
-    "websites and custom tools for clients",
+    "small business web design",
   );
   const work = page.locator("#client-work");
   await expect(
@@ -390,12 +391,12 @@ test("website and software work has a direct entry without replacing project sec
   const sectionIds = await page
     .locator("main section[id]")
     .evaluateAll((sections) => sections.map((section) => section.id));
-  // Preserve the owner-approved project-first order from f201707.
+  // Owner requested client evidence early in the quality revision.
   expect(sectionIds).toEqual([
+    "client-work",
     "luna",
     "lead-desk",
     "workshop",
-    "client-work",
     "about",
   ]);
   for (const selector of ["#luna", "#lead-desk", "#workshop", "#about"]) {
@@ -435,5 +436,30 @@ for (const width of [390, 1440]) {
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
+  });
+}
+
+for (const width of [390, 1440]) {
+  test(`proof-first layout has a primary action in its first screen at ${width}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+    await page.goto("/");
+    const action = page.getByRole("link", {
+      name: "Work with MPI",
+      exact: true,
+    });
+    await expect(action).toBeVisible();
+    const rect = await action.boundingBox();
+    expect(rect!.y + rect!.height).toBeLessThan(width === 390 ? 844 : 900);
+    await page.screenshot({
+      path: `private-previews/Quality-home-${width}.png`,
+    });
+    await page.goto("/projects/nosquillcuts/");
+    const capture = page.locator(".client-capture img");
+    await expect(capture).toBeVisible();
+    expect(
+      await capture.evaluate((img) => (img as HTMLImageElement).naturalWidth),
+    ).toBe(1200);
   });
 }

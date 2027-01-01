@@ -15,7 +15,9 @@ const email = "nathanyel.majors@majorproblemindustries.com";
     <SiteHeader />
     <main id="main-content" tabindex="-1">
       <section class="container intro" aria-labelledby="work-title">
-        <StatusLabel label="Client work // Major Problem Industries" />
+        <p class="form-note">
+          Direct service from Nathanyel Majors · North Texas
+        </p>
         <h1 id="work-title">Work with MPI</h1>
         <p>
           Websites, custom tools, and fixes for work that takes more steps than
@@ -65,6 +67,14 @@ const email = "nathanyel.majors@majorproblemindustries.com";
             label="Completed client project // Actively maintained"
           />
           <h2 id="featured-client-title">NoSquillCuts</h2>
+          <img
+            src="/nosquillcuts-site-capture.png"
+            alt="Live NoSquillCuts barber portfolio design"
+            width="1200"
+            height="800"
+            loading="lazy"
+            style="width:min(100%, 560px); height:auto; border-radius:0.5rem; margin-block:1rem;"
+          />
           <p>
             A live Colorado Springs barber portfolio designed around the
             client's own brand, services and photography. MPI maintains the
@@ -117,14 +127,9 @@ const email = "nathanyel.majors@majorproblemindustries.com";
           <StatusLabel label="New websites" />
           <h2 id="starter-website-title">One-page websites from $850</h2>
           <p>
-            <strong
-              >Founding-client launch offer: $250 total build for the first 10
-              clients.</strong
-            >
-            A straightforward, responsive one-page website for local small businesses
-            with supplied content, brand and service information, one contact or booking
-            link or inquiry flow, basic SEO, and one revision. Domain and hosting
-            are separate. More tailored one-page projects remain from $850.
+            For work beyond the founding-client offer above, custom one-page
+            projects start at $850. Scope, hosting and ongoing costs are agreed
+            before work begins.
           </p>
           <p>
             Need a first website or a better home for your business than a
@@ -473,10 +478,10 @@ const email = "nathanyel.majors@majorproblemindustries.com";
   .intro,
   .services,
   .inquiry {
-    padding-block: clamp(var(--space-7), 7vw, 6rem);
+    padding-block: clamp(var(--space-5), 5vw, 4rem);
   }
   h1 {
-    font-size: clamp(3rem, 9vw, 6rem);
+    font-size: clamp(2.5rem, 5vw, 4rem);
     line-height: 1;
     letter-spacing: -0.055em;
     margin-block: var(--space-4);
@@ -585,7 +590,7 @@ const email = "nathanyel.majors@majorproblemindustries.com";
     padding: var(--space-3) var(--space-5);
     margin-block-start: var(--space-4);
     border: 1px solid var(--color-accent-highlight);
-    border-radius: 999px;
+    border-radius: var(--radius-small);
     color: var(--color-text-primary);
     background: var(--color-surface);
     text-decoration: none;

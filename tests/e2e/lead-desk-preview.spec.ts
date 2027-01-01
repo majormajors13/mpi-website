@@ -7,7 +7,7 @@ for (const width of [320, 390, 1440]) {
     await page.goto("/lead-desk/");
     await expect(
       page.getByRole("heading", {
-        name: /You clock out\. Lead Desk doesn.t\./,
+        name: /Review every inquiry\. Keep the next step clear\./,
         exact: true,
       }),
     ).toBeVisible();
@@ -96,11 +96,11 @@ for (const width of [320, 390, 1440]) {
         path: `private-previews/Lead Desk Voice Roadmap - ${width === 390 ? "phone" : "desktop"}.png`,
       });
     const trial = page.getByRole("region", {
-      name: "7 days free. No card required. Up to 100 leads.",
+      name: "Proposed trial: 7 days, up to 100 leads.",
     });
     await expect(trial).toBeVisible();
     await expect(
-      trial.getByText("PLANNED TRIAL / Not available yet"),
+      trial.getByText("PROPOSED TRIAL / Not available yet"),
     ).toBeVisible();
     await expect(
       trial.getByText(/including imported leads, count toward the 100 total/),
@@ -196,7 +196,7 @@ for (const width of [320, 390, 1440]) {
     await expect(page).toHaveURL(/lead-desk\/$/);
     await expect(
       page.getByRole("heading", {
-        name: /You clock out\. Lead Desk doesn.t\./,
+        name: /Review every inquiry\. Keep the next step clear\./,
         exact: true,
       }),
     ).toBeVisible();

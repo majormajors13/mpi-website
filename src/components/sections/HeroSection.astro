@@ -1,21 +1,26 @@
 ---
 import { Image } from "astro:assets";
 import secondaryMpiLogo from "../../assets/logos/secondary-mpi-logo.jpeg";
-import StatusLabel from "../StatusLabel.astro";
 ---
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__inner container">
     <div class="hero__content">
-      <StatusLabel label="System status // Initializing" />
-      <h1 id="hero-title">Software, AI, and the occasional strange machine.</h1>
+      <p class="hero__eyebrow">Independent software studio · North Texas</p>
+      <h1 id="hero-title">Websites and tools for small businesses.</h1>
       <p class="hero__summary">
-        Major Problem Industries is an independent software studio. I build
-        websites and custom tools for clients, including small business web
-        design, website fixes and business automation. I work remotely from
-        North Texas and still make room for ambitious experiments and the ideas
-        I can’t leave alone.
+        I’m Nathanyel Majors. After years in electrical work and commercial pest
+        control, I offer small business web design, contact form repairs and
+        custom tools. Work directly with me, remotely.
       </p>
+
+      <div class="hero__links">
+        <a class="hero__action" href="/work-with-mpi/">Work with MPI</a>
+        <a class="hero__portfolio" href="/services/small-business-web-design/"
+          >Small business websites</a
+        >
+        <a class="hero__portfolio" href="#client-portfolio">See client work</a>
+      </div>
       <aside class="hero__launch" aria-label="Founding-client launch offer">
         <strong>First 10 founding clients: $250 starter website build.</strong>
         <p>
@@ -26,13 +31,6 @@ import StatusLabel from "../StatusLabel.astro";
           >See the launch offer</a
         >
       </aside>
-      <div class="hero__links">
-        <a class="hero__action" href="/work-with-mpi/">Work with MPI</a>
-        <a class="hero__portfolio" href="/services/small-business-web-design/"
-          >Small business websites</a
-        >
-        <a class="hero__portfolio" href="#client-portfolio">See client work</a>
-      </div>
     </div>
 
     <div class="hero__visual">
@@ -111,7 +109,7 @@ import StatusLabel from "../StatusLabel.astro";
       100% 100%,
       20rem 20rem;
     content: "";
-    opacity: 0.8;
+    opacity: 0.2;
     pointer-events: none;
     animation: circuit-arrival 900ms ease-out both;
   }
@@ -120,7 +118,7 @@ import StatusLabel from "../StatusLabel.astro";
     display: grid;
     gap: var(--space-7);
     align-items: center;
-    padding-block: clamp(var(--space-7), 9vw, 7rem);
+    padding-block: clamp(var(--space-5), 5vw, 4rem);
   }
 
   .hero__content {
@@ -129,16 +127,20 @@ import StatusLabel from "../StatusLabel.astro";
 
   h1 {
     margin-block-start: var(--space-3);
-    font-size: clamp(2.5rem, 8vw, 5.75rem);
+    font-size: clamp(2.25rem, 5vw, 4rem);
     letter-spacing: -0.055em;
     line-height: 0.98;
   }
 
+  .hero__eyebrow {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
   .hero__summary {
     max-width: 38rem;
     margin-block-start: var(--space-5);
     color: var(--color-text-muted);
-    font-size: clamp(1rem, 2vw, 1.125rem);
+    font-size: 1.0625rem;
   }
 
   .hero__launch {
@@ -183,7 +185,7 @@ import StatusLabel from "../StatusLabel.astro";
     justify-content: center;
     padding-inline: var(--space-5);
     border: 1px solid var(--color-accent-highlight);
-    border-radius: 999px;
+    border-radius: var(--radius-small);
     background: var(--color-surface);
     color: var(--color-text-primary);
     font-weight: 650;
@@ -198,7 +200,7 @@ import StatusLabel from "../StatusLabel.astro";
   }
 
   .hero__visual {
-    width: min(100%, 37.5rem);
+    width: min(100%, 26rem);
     margin-inline: auto;
   }
 
@@ -208,7 +210,7 @@ import StatusLabel from "../StatusLabel.astro";
     border: 1px solid var(--color-border);
     border-radius: var(--radius-large);
     background: var(--color-surface);
-    box-shadow: var(--shadow-surface), var(--shadow-accent);
+    box-shadow: none;
     transition:
       border-color var(--motion-fast) ease-out,
       box-shadow 240ms ease-out;
@@ -257,7 +259,7 @@ import StatusLabel from "../StatusLabel.astro";
   @media (min-width: 60rem) {
     .hero__inner {
       grid-template-columns: minmax(0, 1.08fr) minmax(18rem, 0.92fr);
-      padding-block: clamp(var(--space-7), 6vw, 5.5rem);
+      padding-block: clamp(var(--space-6), 4vw, 4rem);
     }
   }
 
@@ -280,7 +282,7 @@ import StatusLabel from "../StatusLabel.astro";
       transform: translateX(1rem);
     }
     to {
-      opacity: 0.8;
+      opacity: 0.2;
       transform: translateX(0);
     }
   }
