@@ -9,9 +9,12 @@ const routes = [
   "/projects/software/",
   "/projects/mpi-website/",
   "/projects/motionless-moments/",
+  "/projects/nosquillcuts/",
+  "/services/small-business-web-design/",
+  "/services/website-form-repair/",
 ];
 
-test("all seven public canonical pages have unique useful metadata and crawlable links", async ({
+test("all ten public canonical pages have unique useful metadata and crawlable links", async ({
   page,
 }) => {
   const titles = new Set<string>();
@@ -51,7 +54,7 @@ test("all seven public canonical pages have unique useful metadata and crawlable
         ),
       );
     for (const href of internalLinks) {
-      const path = href.split("#")[0];
+      const path = new URL(href, site).pathname;
       if (path !== "/404.html") expect(routes).toContain(path);
     }
   }

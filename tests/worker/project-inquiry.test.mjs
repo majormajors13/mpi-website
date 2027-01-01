@@ -210,3 +210,15 @@ test("accepts the business automation inquiry topic without loosening recipient 
     "MPI inquiry: Business automation | Fictional Customer",
   );
 });
+
+test("new service inquiry topics are delivered only to the configured owner", async () => {
+  for (const topic of ["Starter website", "Website form repair"]) {
+    const { env, messages } = fixture();
+    const response = await post(env, { ...sample, topic });
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { accepted: true });
+    assert.equal(messages.length, 1);
+    assert.equal(messages[0].to, "owner@example.org");
+    assert.match(messages[0].subject, new RegExp(topic));
+  }
+});

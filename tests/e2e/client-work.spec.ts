@@ -104,3 +104,55 @@ test("business automation is discoverable and routes to the matching inquiry top
     await page.locator("html").evaluate((html) => html.scrollWidth),
   ).toBeLessThanOrEqual(390);
 });
+
+test("buyer service pages route to the correct nonbinding inquiry", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [route, action, topic] of [
+    [
+      "/services/small-business-web-design/",
+      "Request a free private mockup",
+      "Starter website",
+    ],
+    [
+      "/services/website-form-repair/",
+      "Ask about the $250 website fix",
+      "Website form repair",
+    ],
+  ]) {
+    await page.goto(route);
+    await expect(page.locator("h1")).toBeVisible();
+    expect(
+      await page.locator("html").evaluate((html) => html.scrollWidth),
+    ).toBeLessThanOrEqual(390);
+    await page.getByRole("link", { name: action, exact: true }).first().click();
+    await expect(page.getByLabel("What kind of project?")).toHaveValue(topic);
+    await expect(
+      page.getByLabel("What would you like to change?"),
+    ).toBeVisible();
+  }
+});
+
+test("new service and client-case pages pass mobile axe checks", async ({
+  page,
+}) => {
+  const { default: AxeBuilder } = await import("@axe-core/playwright");
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const route of [
+    "/services/small-business-web-design/",
+    "/services/website-form-repair/",
+    "/projects/nosquillcuts/",
+  ]) {
+    await page.goto(route);
+    expect(
+      await page.locator("html").evaluate((html) => html.scrollWidth),
+    ).toBeLessThanOrEqual(390);
+    const results = await new AxeBuilder({ page }).analyze();
+    expect(
+      results.violations.filter(
+        ({ impact }) => impact === "serious" || impact === "critical",
+      ),
+    ).toEqual([]);
+  }
+});

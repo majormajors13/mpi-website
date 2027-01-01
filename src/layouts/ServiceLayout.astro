@@ -1,0 +1,148 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import StatusLabel from "../components/StatusLabel.astro";
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  lead: string;
+  label: string;
+  inquiry?: string;
+  action?: string;
+}
+const {
+  title,
+  description,
+  heading,
+  lead,
+  label,
+  inquiry = "/work-with-mpi/#inquire",
+  action = "Start a project inquiry",
+} = Astro.props;
+---
+
+<BaseLayout {title} {description}>
+  <SiteHeader />
+  <main class="service-page container" id="main-content" tabindex="-1">
+    <nav aria-label="Breadcrumb">
+      <a href="/">Home</a> / <a href="/work-with-mpi/">Work with MPI</a>
+    </nav>
+    <header class="service-hero">
+      <StatusLabel {label} />
+      <h1>{heading}</h1>
+      <p class="service-lead">{lead}</p>
+      <a class="service-action" href={inquiry}>{action}</a>
+      <p class="service-note">
+        Ask a question or request a preview. No payment or purchase is
+        requested.
+      </p>
+    </header>
+    <slot />
+    <aside class="service-end" aria-label="Project inquiry">
+      <h2>Tell me what your business needs.</h2>
+      <p>We can discuss scope by email. No sales call required.</p>
+      <a class="service-action" href={inquiry}>{action}</a>
+      <a class="service-secondary" href="/work-with-mpi/"
+        >Explore all services</a
+      >
+    </aside>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+<style is:global>
+  .service-page {
+    padding-block: var(--space-5) var(--space-8);
+  }
+  .service-page > nav {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
+  .service-page > nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  .service-page .service-hero {
+    padding-block: clamp(2.5rem, 7vw, 5rem);
+  }
+  .service-page h1 {
+    font-size: clamp(2.6rem, 7vw, 5.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+    margin-block: var(--space-4);
+    max-width: 19ch;
+  }
+  .service-page h2 {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    line-height: 1.15;
+    margin-block-end: var(--space-4);
+  }
+  .service-page h3 {
+    font-size: 1.2rem;
+    margin-block-end: var(--space-2);
+  }
+  .service-page p,
+  .service-page li {
+    color: var(--color-text-muted);
+    max-width: 70ch;
+  }
+  .service-page p + p {
+    margin-block-start: var(--space-3);
+  }
+  .service-page .service-lead {
+    font-size: 1.2rem;
+  }
+  .service-page .service-note {
+    font-size: 0.9rem;
+    margin-block-start: var(--space-3);
+  }
+  .service-page .service-action,
+  .service-page .service-secondary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.6rem 1.3rem;
+    margin: var(--space-4) var(--space-2) 0 0;
+    border: 1px solid var(--color-accent-highlight);
+    border-radius: 999px;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    font-weight: 650;
+  }
+  .service-page .service-action:hover,
+  .service-page .service-secondary:hover {
+    background: rgb(172 124 255 / 10%);
+  }
+  .service-page section {
+    border-block-start: 1px solid var(--color-border);
+    padding-block: clamp(2rem, 5vw, 4rem);
+  }
+  .service-page .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-4);
+  }
+  .service-page .service-card,
+  .service-page .service-end {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    background: var(--color-surface);
+    padding: clamp(1rem, 4vw, 2rem);
+  }
+  .service-page ul,
+  .service-page ol {
+    padding-inline-start: 1.5rem;
+    margin-block: var(--space-3);
+  }
+  .service-page li + li {
+    margin-block-start: var(--space-2);
+  }
+  .service-page .service-faq > div {
+    margin-block-start: var(--space-4);
+  }
+  .service-page strong {
+    color: var(--color-text-primary);
+  }
+</style>

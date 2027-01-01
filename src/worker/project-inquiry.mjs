@@ -5,6 +5,8 @@ const maxBytes = 8192;
 const topics = new Set([
   "Not sure yet",
   "Website",
+  "Starter website",
+  "Website form repair",
   "Custom software",
   "Workflow or integration",
   "Business automation",
